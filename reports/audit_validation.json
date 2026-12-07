@@ -1,0 +1,905 @@
+{
+  "utc": "2026-09-20T19:05:57.543278+00:00",
+  "audit_environment": {
+    "python": "3.12.14",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "cvxpy": "1.9.3",
+      "clarabel": "0.11.1",
+      "scs": "3.2.11"
+    },
+    "installed_solvers": [
+      "CLARABEL",
+      "SCS",
+      "SCIPY",
+      "HIGHS",
+      "OSQP"
+    ]
+  },
+  "audit_script_sha256": "96e0b35b3c1b224e27a5691533f3cd71d84ae705f031f1eda38654631f468be0",
+  "method": "Exact label and source checks; independent NumPy physical maps compared with production maps; no solver calls.",
+  "qualification": "Floating-point diagnostic audit, not interval arithmetic or a new optimization run.",
+  "selected_manifest": null,
+  "package": {
+    "checksum_entries_checked": 125,
+    "checksum_failures": [],
+    "source_revision_matches": true
+  },
+  "archives_checked": 24,
+  "archives_passed": 24,
+  "all_passed": true,
+  "records": [
+    {
+      "archive": "schur_simulations/results/validation/d2_k1_ell1_coherent_CLARABEL.json",
+      "archive_sha256": "05481ef01f282ed34c2e9160ffdae985f58e6419276c287e1ca4d9c5b64801ba",
+      "parameters": {
+        "d": 2,
+        "k": 1,
+        "ell": 1,
+        "mode": "all",
+        "formulation": "coherent_primal"
+      },
+      "solver": "CLARABEL",
+      "acceptance_tolerance": 2e-06,
+      "audit_passed": true,
+      "errors": [],
+      "objective_discrepancy": 0.0,
+      "max_direct_production_map_difference": 0.0,
+      "raw": {
+        "objective": 0.9999999999439545,
+        "minimum_eigenvalues": {
+          "variables": -1.3615105023479984e-11,
+          "trace_F_slack": 1.276122203310502e-11,
+          "trace_I_slack": 4.292122213200855e-13
+        },
+        "max_equality_residuals": {},
+        "scaled_dual_minimum_eigenvalues": {},
+        "max_symmetry_error": 0.0
+      },
+      "projected": {
+        "objective": 0.9999999999541658,
+        "minimum_eigenvalues": {
+          "variables": -7.661435502114956e-12,
+          "trace_F_slack": -7.661435502114956e-12,
+          "trace_I_slack": 4.292122213200855e-13
+        },
+        "max_equality_residuals": {},
+        "scaled_dual_minimum_eigenvalues": {},
+        "max_symmetry_error": 0.0,
+        "min_eigenvalue_G_minus_ggT": -1.3615105023479984e-11,
+        "objective_change": 1.0211276268989877e-11
+      }
+    },
+    {
+      "archive": "schur_simulations/results/validation/d2_k1_ell1_full_dual_CLARABEL.json",
+      "archive_sha256": "cc96df8c960aeb0810a2a72b4d22861aa5369dc34fac43f41c1b17f9889d7fca",
+      "parameters": {
+        "d": 2,
+        "k": 1,
+        "ell": 1,
+        "mode": "all",
+        "formulation": "full_dual"
+      },
+      "solver": "CLARABEL",
+      "acceptance_tolerance": 2e-06,
+      "audit_passed": true,
+      "errors": [],
+      "objective_discrepancy": 0.0,
+      "max_direct_production_map_difference": 0.0,
+      "raw": {
+        "objective": 0.9999999999947394,
+        "minimum_eigenvalues": {
+          "variables": 0.1188825035853998,
+          "omega_domination": -5.8014704151787555e-12,
+          "causal_domination": 8.972655951566821e-12
+        },
+        "max_equality_residuals": {},
+        "scaled_dual_minimum_eigenvalues": {
+          "omega_domination": -2.3205881660715022e-11,
+          "causal_domination": 1.7945311903133643e-11
+        },
+        "max_symmetry_error": 0.0
+      },
+      "projected": null
+    },
+    {
+      "archive": "schur_simulations/results/validation/d2_k1_ell1_full_primal_CLARABEL.json",
+      "archive_sha256": "709f9c4b76db167eae42bb85ce84a4153fa3ce807ff72fa47f996317a7d23b3c",
+      "parameters": {
+        "d": 2,
+        "k": 1,
+        "ell": 1,
+        "mode": "all",
+        "formulation": "full_primal"
+      },
+      "solver": "CLARABEL",
+      "acceptance_tolerance": 2e-06,
+      "audit_passed": true,
+      "errors": [],
+      "objective_discrepancy": 0.0,
+      "max_direct_production_map_difference": 0.0,
+      "raw": {
+        "objective": 0.9999999983678228,
+        "minimum_eigenvalues": {
+          "variables": -9.875008562854388e-10
+        },
+        "max_equality_residuals": {
+          "trace_F": 5.506126315583739e-15,
+          "trace_I": 5.995204332975845e-15
+        },
+        "scaled_dual_minimum_eigenvalues": {},
+        "max_symmetry_error": 0.0
+      },
+      "projected": null
+    },
+    {
+      "archive": "schur_simulations/results/validation/d2_k1_ell1_wrapped_CLARABEL.json",
+      "archive_sha256": "309ba5cb0b458ef062190baeca150f3e1769546e49a15bde09cb9ee19e93213c",
+      "parameters": {
+        "d": 2,
+        "k": 1,
+        "ell": 1,
+        "mode": "wrapped",
+        "formulation": "coherent_primal"
+      },
+      "solver": "CLARABEL",
+      "acceptance_tolerance": 2e-06,
+      "audit_passed": true,
+      "errors": [],
+      "objective_discrepancy": 0.0,
+      "max_direct_production_map_difference": 0.0,
+      "raw": {
+        "objective": 0.999999999989472,
+        "minimum_eigenvalues": {
+          "variables": 0.0,
+          "trace_F_slack": 2.5401902803423582e-11,
+          "trace_I_slack": -2.1729285037963564e-12
+        },
+        "max_equality_residuals": {},
+        "scaled_dual_minimum_eigenvalues": {},
+        "max_symmetry_error": 0.0
+      },
+      "projected": {
+        "objective": 0.999999999989472,
+        "minimum_eigenvalues": {
+          "variables": 0.0,
+          "trace_F_slack": 2.5401902803423582e-11,
+          "trace_I_slack": -2.1729285037963564e-12
+        },
+        "max_equality_residuals": {},
+        "scaled_dual_minimum_eigenvalues": {},
+        "max_symmetry_error": 0.0,
+        "min_eigenvalue_G_minus_ggT": 0.0,
+        "objective_change": 0.0
+      }
+    },
+    {
+      "archive": "schur_simulations/results/validation/d2_k1_ell2_coherent_CLARABEL.json",
+      "archive_sha256": "09bb4a7df05e865ae35202993746f0be4fe356fdc218f5410d9838900c9626a7",
+      "parameters": {
+        "d": 2,
+        "k": 1,
+        "ell": 2,
+        "mode": "all",
+        "formulation": "coherent_primal"
+      },
+      "solver": "CLARABEL",
+      "acceptance_tolerance": 2e-06,
+      "audit_passed": true,
+      "errors": [],
+      "objective_discrepancy": 0.0,
+      "max_direct_production_map_difference": 0.0,
+      "raw": {
+        "objective": 0.4665063504811223,
+        "minimum_eigenvalues": {
+          "variables": -2.3758373061614036e-10,
+          "trace_F_slack": 1.2733805640679456e-10,
+          "trace_I_slack": -6.820588538403172e-11
+        },
+        "max_equality_residuals": {},
+        "scaled_dual_minimum_eigenvalues": {},
+        "max_symmetry_error": 0.0
+      },
+      "projected": {
+        "objective": 0.4665063504811224,
+        "minimum_eigenvalues": {
+          "variables": 2.757548647338821e-17,
+          "trace_F_slack": 1.273380564067946e-10,
+          "trace_I_slack": -6.820588538403172e-11
+        },
+        "max_equality_residuals": {},
+        "scaled_dual_minimum_eigenvalues": {},
+        "max_symmetry_error": 0.0,
+        "min_eigenvalue_G_minus_ggT": -2.54641474573004e-10,
+        "objective_change": 5.551115123125783e-17
+      }
+    },
+    {
+      "archive": "schur_simulations/results/validation/d2_k1_ell2_full_dual_CLARABEL.json",
+      "archive_sha256": "c473be18c0afe458d8bccf8acb2cc247a4e26b6eb4bc73bcf6d070b962793bdb",
+      "parameters": {
+        "d": 2,
+        "k": 1,
+        "ell": 2,
+        "mode": "all",
+        "formulation": "full_dual"
+      },
+      "solver": "CLARABEL",
+      "acceptance_tolerance": 2e-06,
+      "audit_passed": true,
+      "errors": [],
+      "objective_discrepancy": 0.0,
+      "max_direct_production_map_difference": 0.0,
+      "raw": {
+        "objective": 0.46650635144698516,
+        "minimum_eigenvalues": {
+          "variables": 0.023699560779892864,
+          "omega_domination": 2.5682843665071264e-11,
+          "causal_domination": 9.109130116868869e-12
+        },
+        "max_equality_residuals": {},
+        "scaled_dual_minimum_eigenvalues": {
+          "omega_domination": 8.218509972822804e-10,
+          "causal_domination": 3.6436520467475475e-11
+        },
+        "max_symmetry_error": 0.0
+      },
+      "projected": null
+    },
+    {
+      "archive": "schur_simulations/results/validation/d2_k1_ell2_full_primal_CLARABEL.json",
+      "archive_sha256": "c119b6fd44d05951f42ab9a6a06deec12c1be37604898de6ee21e2144c8a4f93",
+      "parameters": {
+        "d": 2,
+        "k": 1,
+        "ell": 2,
+        "mode": "all",
+        "formulation": "full_primal"
+      },
+      "solver": "CLARABEL",
+      "acceptance_tolerance": 2e-06,
+      "audit_passed": true,
+      "errors": [],
+      "objective_discrepancy": 0.0,
+      "max_direct_production_map_difference": 0.0,
+      "raw": {
+        "objective": 0.4665063509297485,
+        "minimum_eigenvalues": {
+          "variables": -9.423822833523459e-12
+        },
+        "max_equality_residuals": {
+          "trace_F": 2.7033930649622562e-14,
+          "trace_I": 1.3877787807814457e-14
+        },
+        "scaled_dual_minimum_eigenvalues": {},
+        "max_symmetry_error": 0.0
+      },
+      "projected": null
+    },
+    {
+      "archive": "schur_simulations/results/validation/d2_k1_ell2_wrapped_CLARABEL.json",
+      "archive_sha256": "40ed321b9f6403564a1528351fd6f325340a8e780b24ad7773f129d950b37d33",
+      "parameters": {
+        "d": 2,
+        "k": 1,
+        "ell": 2,
+        "mode": "wrapped",
+        "formulation": "coherent_primal"
+      },
+      "solver": "CLARABEL",
+      "acceptance_tolerance": 2e-06,
+      "audit_passed": true,
+      "errors": [],
+      "objective_discrepancy": 0.0,
+      "max_direct_production_map_difference": 0.0,
+      "raw": {
+        "objective": 0.4665063509393192,
+        "minimum_eigenvalues": {
+          "variables": -3.3258118481538458e-12,
+          "trace_F_slack": 3.089417610624423e-12,
+          "trace_I_slack": 1.0226264279822317e-12
+        },
+        "max_equality_residuals": {},
+        "scaled_dual_minimum_eigenvalues": {},
+        "max_symmetry_error": 0.0
+      },
+      "projected": {
+        "objective": 0.4665063509393192,
+        "minimum_eigenvalues": {
+          "variables": -1.387780544313987e-17,
+          "trace_F_slack": 1.307121078042428e-12,
+          "trace_I_slack": 1.0226264279822317e-12
+        },
+        "max_equality_residuals": {},
+        "scaled_dual_minimum_eigenvalues": {},
+        "max_symmetry_error": 0.0,
+        "min_eigenvalue_G_minus_ggT": -3.5646763321069476e-12,
+        "objective_change": 0.0
+      }
+    },
+    {
+      "archive": "schur_simulations/results/validation/d2_k2_ell1_coherent_CLARABEL.json",
+      "archive_sha256": "f641b0eb58cd6a88edafa1c1681ad164f2894ed0c7c0e20a13c7775fd469ee78",
+      "parameters": {
+        "d": 2,
+        "k": 2,
+        "ell": 1,
+        "mode": "all",
+        "formulation": "coherent_primal"
+      },
+      "solver": "CLARABEL",
+      "acceptance_tolerance": 2e-06,
+      "audit_passed": true,
+      "errors": [],
+      "objective_discrepancy": 0.0,
+      "max_direct_production_map_difference": 0.0,
+      "raw": {
+        "objective": 0.9999999999631315,
+        "minimum_eigenvalues": {
+          "variables": 1.0932036935753957e-11,
+          "trace_F_slack": -1.7646994976416863e-12,
+          "trace_I_slack": 9.083844787483031e-13
+        },
+        "max_equality_residuals": {},
+        "scaled_dual_minimum_eigenvalues": {},
+        "max_symmetry_error": 0.0
+      },
+      "projected": {
+        "objective": 0.9999999999631316,
+        "minimum_eigenvalues": {
+          "variables": 9.475249215853695e-18,
+          "trace_F_slack": -1.2426891335612427e-12,
+          "trace_I_slack": 9.083844787483031e-13
+        },
+        "max_equality_residuals": {},
+        "scaled_dual_minimum_eigenvalues": {},
+        "max_symmetry_error": 0.0,
+        "min_eigenvalue_G_minus_ggT": -1.804119320934236e-16,
+        "objective_change": 1.1102230246251565e-16
+      }
+    },
+    {
+      "archive": "schur_simulations/results/validation/d2_k2_ell1_full_dual_CLARABEL.json",
+      "archive_sha256": "e8a2362d13566c36fa99d8f78474d6e60890d47b7dd574babd6c29e40926f46e",
+      "parameters": {
+        "d": 2,
+        "k": 2,
+        "ell": 1,
+        "mode": "all",
+        "formulation": "full_dual"
+      },
+      "solver": "CLARABEL",
+      "acceptance_tolerance": 2e-06,
+      "audit_passed": true,
+      "errors": [],
+      "objective_discrepancy": 0.0,
+      "max_direct_production_map_difference": 0.0,
+      "raw": {
+        "objective": 0.9999999999661592,
+        "minimum_eigenvalues": {
+          "variables": 2.0704713447884064e-11,
+          "omega_domination": -2.3193733508914037e-11,
+          "causal_domination": -6.042016886809165e-11
+        },
+        "max_equality_residuals": {},
+        "scaled_dual_minimum_eigenvalues": {
+          "omega_domination": -1.855498680713123e-10,
+          "causal_domination": -1.208403377361833e-10
+        },
+        "max_symmetry_error": 0.0
+      },
+      "projected": null
+    },
+    {
+      "archive": "schur_simulations/results/validation/d2_k2_ell1_full_primal_CLARABEL.json",
+      "archive_sha256": "f9d4e18b617f8416c899c2f02139e620f2998d98eb39c04fd43d739e3b81795c",
+      "parameters": {
+        "d": 2,
+        "k": 2,
+        "ell": 1,
+        "mode": "all",
+        "formulation": "full_primal"
+      },
+      "solver": "CLARABEL",
+      "acceptance_tolerance": 2e-06,
+      "audit_passed": true,
+      "errors": [],
+      "objective_discrepancy": 0.0,
+      "max_direct_production_map_difference": 0.0,
+      "raw": {
+        "objective": 0.9999999975147652,
+        "minimum_eigenvalues": {
+          "variables": 2.116941361453537e-11
+        },
+        "max_equality_residuals": {
+          "trace_F": 8.354428260304303e-15,
+          "trace_I": 4.884981308350689e-15
+        },
+        "scaled_dual_minimum_eigenvalues": {},
+        "max_symmetry_error": 0.0
+      },
+      "projected": null
+    },
+    {
+      "archive": "schur_simulations/results/validation/d2_k2_ell1_wrapped_CLARABEL.json",
+      "archive_sha256": "1a912c42beade1a6668777ced16c6047440f26b1f2b8596b76a700917e2e464e",
+      "parameters": {
+        "d": 2,
+        "k": 2,
+        "ell": 1,
+        "mode": "wrapped",
+        "formulation": "coherent_primal"
+      },
+      "solver": "CLARABEL",
+      "acceptance_tolerance": 2e-06,
+      "audit_passed": true,
+      "errors": [],
+      "objective_discrepancy": 0.0,
+      "max_direct_production_map_difference": 0.0,
+      "raw": {
+        "objective": 0.999999999966687,
+        "minimum_eigenvalues": {
+          "variables": 0.0,
+          "trace_F_slack": 8.946732243941824e-13,
+          "trace_I_slack": 5.014988424534295e-12
+        },
+        "max_equality_residuals": {},
+        "scaled_dual_minimum_eigenvalues": {},
+        "max_symmetry_error": 0.0
+      },
+      "projected": {
+        "objective": 0.999999999966687,
+        "minimum_eigenvalues": {
+          "variables": 0.0,
+          "trace_F_slack": 9.668488232250638e-12,
+          "trace_I_slack": 5.014988424534295e-12
+        },
+        "max_equality_residuals": {},
+        "scaled_dual_minimum_eigenvalues": {},
+        "max_symmetry_error": 0.0,
+        "min_eigenvalue_G_minus_ggT": -1.9429011526240125e-16,
+        "objective_change": 0.0
+      }
+    },
+    {
+      "archive": "schur_simulations/results/validation/d3_k1_ell1_coherent_CLARABEL.json",
+      "archive_sha256": "4b16d9f0870a2535fddfc1076800b20c6d1c7e8cf15fc629f969f3cb7e7f39c3",
+      "parameters": {
+        "d": 3,
+        "k": 1,
+        "ell": 1,
+        "mode": "all",
+        "formulation": "coherent_primal"
+      },
+      "solver": "CLARABEL",
+      "acceptance_tolerance": 2e-06,
+      "audit_passed": true,
+      "errors": [],
+      "objective_discrepancy": 0.0,
+      "max_direct_production_map_difference": 0.0,
+      "raw": {
+        "objective": 0.33333333331868115,
+        "minimum_eigenvalues": {
+          "variables": 2.668615668006255e-12,
+          "trace_F_slack": 4.191436817541414e-12,
+          "trace_I_slack": 7.74569297590233e-12
+        },
+        "max_equality_residuals": {},
+        "scaled_dual_minimum_eigenvalues": {},
+        "max_symmetry_error": 0.0
+      },
+      "projected": {
+        "objective": 0.33333333331868115,
+        "minimum_eigenvalues": {
+          "variables": 2.668615668006255e-12,
+          "trace_F_slack": 4.191436817541414e-12,
+          "trace_I_slack": 7.74569297590233e-12
+        },
+        "max_equality_residuals": {},
+        "scaled_dual_minimum_eigenvalues": {},
+        "max_symmetry_error": 0.0,
+        "min_eigenvalue_G_minus_ggT": -1.1102230246251565e-16,
+        "objective_change": 0.0
+      }
+    },
+    {
+      "archive": "schur_simulations/results/validation/d3_k1_ell1_full_dual_CLARABEL.json",
+      "archive_sha256": "d8f2dfcd58813ff6f3dbb053b1b852b17c6526e04e56588fdcbf2e27c2013371",
+      "parameters": {
+        "d": 3,
+        "k": 1,
+        "ell": 1,
+        "mode": "all",
+        "formulation": "full_dual"
+      },
+      "solver": "CLARABEL",
+      "acceptance_tolerance": 2e-06,
+      "audit_passed": true,
+      "errors": [],
+      "objective_discrepancy": 0.0,
+      "max_direct_production_map_difference": 0.0,
+      "raw": {
+        "objective": 0.3333333333147834,
+        "minimum_eigenvalues": {
+          "variables": 0.022676600323355164,
+          "omega_domination": -1.6556409021539764e-12,
+          "causal_domination": -1.216401979142745e-12
+        },
+        "max_equality_residuals": {},
+        "scaled_dual_minimum_eigenvalues": {
+          "omega_domination": -4.470230435815736e-11,
+          "causal_domination": -3.649205937428235e-12
+        },
+        "max_symmetry_error": 0.0
+      },
+      "projected": null
+    },
+    {
+      "archive": "schur_simulations/results/validation/d3_k1_ell1_full_primal_CLARABEL.json",
+      "archive_sha256": "971aeca692d6ee19ae926b5d1fd6b87714e2f75e9f83aa2afa5788f03ac21605",
+      "parameters": {
+        "d": 3,
+        "k": 1,
+        "ell": 1,
+        "mode": "all",
+        "formulation": "full_primal"
+      },
+      "solver": "CLARABEL",
+      "acceptance_tolerance": 2e-06,
+      "audit_passed": true,
+      "errors": [],
+      "objective_discrepancy": 0.0,
+      "max_direct_production_map_difference": 0.0,
+      "raw": {
+        "objective": 0.33333333257877445,
+        "minimum_eigenvalues": {
+          "variables": 2.487189295763994e-10
+        },
+        "max_equality_residuals": {
+          "trace_F": 1.2212453270876722e-15,
+          "trace_I": 1.9984014443252818e-15
+        },
+        "scaled_dual_minimum_eigenvalues": {},
+        "max_symmetry_error": 0.0
+      },
+      "projected": null
+    },
+    {
+      "archive": "schur_simulations/results/validation/d3_k1_ell1_wrapped_CLARABEL.json",
+      "archive_sha256": "7040627da6fcaaf6b79e80229b9eeff3bca1ce22b879f28022125d165cae9513",
+      "parameters": {
+        "d": 3,
+        "k": 1,
+        "ell": 1,
+        "mode": "wrapped",
+        "formulation": "coherent_primal"
+      },
+      "solver": "CLARABEL",
+      "acceptance_tolerance": 2e-06,
+      "audit_passed": true,
+      "errors": [],
+      "objective_discrepancy": 0.0,
+      "max_direct_production_map_difference": 0.0,
+      "raw": {
+        "objective": 0.3333333332629218,
+        "minimum_eigenvalues": {
+          "variables": 0.0,
+          "trace_F_slack": 2.3666024695501164e-10,
+          "trace_I_slack": -2.542566157615056e-11
+        },
+        "max_equality_residuals": {},
+        "scaled_dual_minimum_eigenvalues": {},
+        "max_symmetry_error": 0.0
+      },
+      "projected": {
+        "objective": 0.3333333332629218,
+        "minimum_eigenvalues": {
+          "variables": 0.0,
+          "trace_F_slack": 2.3666024695501164e-10,
+          "trace_I_slack": -2.542566157615056e-11
+        },
+        "max_equality_residuals": {},
+        "scaled_dual_minimum_eigenvalues": {},
+        "max_symmetry_error": 0.0,
+        "min_eigenvalue_G_minus_ggT": 0.0,
+        "objective_change": 0.0
+      }
+    },
+    {
+      "archive": "schur_simulations/results/validation/d3_k2_ell2_coherent_CLARABEL.json",
+      "archive_sha256": "ac26e47b40eea67868dc0f0d01815b14bf403dc403070b6cc3cba8ad46b5e3cd",
+      "parameters": {
+        "d": 3,
+        "k": 2,
+        "ell": 2,
+        "mode": "all",
+        "formulation": "coherent_primal"
+      },
+      "solver": "CLARABEL",
+      "acceptance_tolerance": 2e-06,
+      "audit_passed": true,
+      "errors": [],
+      "objective_discrepancy": 0.0,
+      "max_direct_production_map_difference": 0.0,
+      "raw": {
+        "objective": 0.366628867613749,
+        "minimum_eigenvalues": {
+          "variables": -9.974540794854426e-11,
+          "trace_F_slack": 5.234114447002394e-11,
+          "trace_I_slack": 3.332190079419206e-11
+        },
+        "max_equality_residuals": {},
+        "scaled_dual_minimum_eigenvalues": {},
+        "max_symmetry_error": 0.0
+      },
+      "projected": {
+        "objective": 0.366628867613749,
+        "minimum_eigenvalues": {
+          "variables": -1.1477260975135884e-17,
+          "trace_F_slack": -3.2264234631789206e-11,
+          "trace_I_slack": 3.332190079419206e-11
+        },
+        "max_equality_residuals": {},
+        "scaled_dual_minimum_eigenvalues": {},
+        "max_symmetry_error": 0.0,
+        "min_eigenvalue_G_minus_ggT": -1.099324831656827e-10,
+        "objective_change": 0.0
+      }
+    },
+    {
+      "archive": "schur_simulations/results/validation/d3_k2_ell2_full_dual_CLARABEL.json",
+      "archive_sha256": "9a5368ac235f7fce40541c40981b2ca3d7dadf73c2aa11a6d31a569e62127c74",
+      "parameters": {
+        "d": 3,
+        "k": 2,
+        "ell": 2,
+        "mode": "all",
+        "formulation": "full_dual"
+      },
+      "solver": "CLARABEL",
+      "acceptance_tolerance": 2e-06,
+      "audit_passed": true,
+      "errors": [],
+      "objective_discrepancy": 0.0,
+      "max_direct_production_map_difference": 0.0,
+      "raw": {
+        "objective": 0.3666288712274264,
+        "minimum_eigenvalues": {
+          "variables": 7.569716948303251e-12,
+          "omega_domination": 5.558966044282325e-12,
+          "causal_domination": 3.901975964559767e-12
+        },
+        "max_equality_residuals": {},
+        "scaled_dual_minimum_eigenvalues": {
+          "omega_domination": 1.3508287487606049e-09,
+          "causal_domination": 3.5117783681037906e-11
+        },
+        "max_symmetry_error": 0.0
+      },
+      "projected": null
+    },
+    {
+      "archive": "schur_simulations/results/validation/d3_k2_ell2_full_primal_CLARABEL.json",
+      "archive_sha256": "615e375129fc6fa173fbaaec9853fb0eb1423d8752f79b32aa5c17487cc8ac69",
+      "parameters": {
+        "d": 3,
+        "k": 2,
+        "ell": 2,
+        "mode": "all",
+        "formulation": "full_primal"
+      },
+      "solver": "CLARABEL",
+      "acceptance_tolerance": 2e-06,
+      "audit_passed": true,
+      "errors": [],
+      "objective_discrepancy": 0.0,
+      "max_direct_production_map_difference": 0.0,
+      "raw": {
+        "objective": 0.36662886756445406,
+        "minimum_eigenvalues": {
+          "variables": -2.192022285063812e-10
+        },
+        "max_equality_residuals": {
+          "trace_F": 5.0360521601384505e-11,
+          "trace_I": 2.0474733020137137e-12
+        },
+        "scaled_dual_minimum_eigenvalues": {},
+        "max_symmetry_error": 0.0
+      },
+      "projected": null
+    },
+    {
+      "archive": "schur_simulations/results/validation/d3_k2_ell2_wrapped_CLARABEL.json",
+      "archive_sha256": "7a3eca40853bc6c5efe30d4969527a1398cd16b29ffcd7b3c70afd1e3227cf06",
+      "parameters": {
+        "d": 3,
+        "k": 2,
+        "ell": 2,
+        "mode": "wrapped",
+        "formulation": "coherent_primal"
+      },
+      "solver": "CLARABEL",
+      "acceptance_tolerance": 2e-06,
+      "audit_passed": true,
+      "errors": [],
+      "objective_discrepancy": 0.0,
+      "max_direct_production_map_difference": 0.0,
+      "raw": {
+        "objective": 0.36662886972385994,
+        "minimum_eigenvalues": {
+          "variables": 0.0,
+          "trace_F_slack": 6.322781187506621e-11,
+          "trace_I_slack": 6.547229425279966e-11
+        },
+        "max_equality_residuals": {},
+        "scaled_dual_minimum_eigenvalues": {},
+        "max_symmetry_error": 0.0
+      },
+      "projected": {
+        "objective": 0.3666288697238599,
+        "minimum_eigenvalues": {
+          "variables": 0.0,
+          "trace_F_slack": 1.1195999682911406e-10,
+          "trace_I_slack": 6.547229425279966e-11
+        },
+        "max_equality_residuals": {},
+        "scaled_dual_minimum_eigenvalues": {},
+        "max_symmetry_error": 0.0,
+        "min_eigenvalue_G_minus_ggT": 5.551107406704254e-16,
+        "objective_change": -5.551115123125783e-17
+      }
+    },
+    {
+      "archive": "schur_simulations/results/validation/d4_k2_ell1_coherent_CLARABEL.json",
+      "archive_sha256": "263df717051491afb394a44d597ab82c13f413875494a1a8ae710fc5cfbbd47b",
+      "parameters": {
+        "d": 4,
+        "k": 2,
+        "ell": 1,
+        "mode": "all",
+        "formulation": "coherent_primal"
+      },
+      "solver": "CLARABEL",
+      "acceptance_tolerance": 2e-06,
+      "audit_passed": true,
+      "errors": [],
+      "objective_discrepancy": 0.0,
+      "max_direct_production_map_difference": 0.0,
+      "raw": {
+        "objective": 0.37499999929344824,
+        "minimum_eigenvalues": {
+          "variables": -1.814591059200584e-10,
+          "trace_F_slack": -1.814591059200584e-10,
+          "trace_I_slack": 2.0712276338485935e-10
+        },
+        "max_equality_residuals": {},
+        "scaled_dual_minimum_eigenvalues": {},
+        "max_symmetry_error": 0.0
+      },
+      "projected": {
+        "objective": 0.3749999996563956,
+        "minimum_eigenvalues": {
+          "variables": -1.814591059200584e-10,
+          "trace_F_slack": -1.814591059200584e-10,
+          "trace_I_slack": 2.0712276338485935e-10
+        },
+        "max_equality_residuals": {},
+        "scaled_dual_minimum_eigenvalues": {},
+        "max_symmetry_error": 0.0,
+        "min_eigenvalue_G_minus_ggT": -1.774534434539801e-10,
+        "objective_change": 3.6294733885000596e-10
+      }
+    },
+    {
+      "archive": "schur_simulations/results/validation/d4_k2_ell1_full_dual_CLARABEL.json",
+      "archive_sha256": "1529f6a52c307e591f53a539a24ff21757288ead3f3d3b84c65784bb0074ca54",
+      "parameters": {
+        "d": 4,
+        "k": 2,
+        "ell": 1,
+        "mode": "all",
+        "formulation": "full_dual"
+      },
+      "solver": "CLARABEL",
+      "acceptance_tolerance": 2e-06,
+      "audit_passed": true,
+      "errors": [],
+      "objective_discrepancy": 0.0,
+      "max_direct_production_map_difference": 0.0,
+      "raw": {
+        "objective": 0.3749999999543179,
+        "minimum_eigenvalues": {
+          "variables": 6.52194867031122e-13,
+          "omega_domination": -6.59845442174678e-13,
+          "causal_domination": -1.3983411650819733e-11
+        },
+        "max_equality_residuals": {},
+        "scaled_dual_minimum_eigenvalues": {
+          "omega_domination": -4.223010829917939e-11,
+          "causal_domination": -5.593364660327893e-11
+        },
+        "max_symmetry_error": 0.0
+      },
+      "projected": null
+    },
+    {
+      "archive": "schur_simulations/results/validation/d4_k2_ell1_full_primal_CLARABEL.json",
+      "archive_sha256": "178ecad965cef1379a1312ddf77bb583df8d395029ff70bc114337bdd868d658",
+      "parameters": {
+        "d": 4,
+        "k": 2,
+        "ell": 1,
+        "mode": "all",
+        "formulation": "full_primal"
+      },
+      "solver": "CLARABEL",
+      "acceptance_tolerance": 2e-06,
+      "audit_passed": true,
+      "errors": [],
+      "objective_discrepancy": 0.0,
+      "max_direct_production_map_difference": 0.0,
+      "raw": {
+        "objective": 0.37499999985722776,
+        "minimum_eigenvalues": {
+          "variables": -1.966638510134243e-11
+        },
+        "max_equality_residuals": {
+          "trace_F": 1.4017533221477517e-15,
+          "trace_I": 1.5543122344752192e-15
+        },
+        "scaled_dual_minimum_eigenvalues": {},
+        "max_symmetry_error": 0.0
+      },
+      "projected": null
+    },
+    {
+      "archive": "schur_simulations/results/validation/d4_k2_ell1_wrapped_CLARABEL.json",
+      "archive_sha256": "021f8b7d31f4aafa6053e394f75916065ac935ead96ffc9e23cd112421d7f518",
+      "parameters": {
+        "d": 4,
+        "k": 2,
+        "ell": 1,
+        "mode": "wrapped",
+        "formulation": "coherent_primal"
+      },
+      "solver": "CLARABEL",
+      "acceptance_tolerance": 2e-06,
+      "audit_passed": true,
+      "errors": [],
+      "objective_discrepancy": 0.0,
+      "max_direct_production_map_difference": 0.0,
+      "raw": {
+        "objective": 0.3749999998998853,
+        "minimum_eigenvalues": {
+          "variables": 0.0,
+          "trace_F_slack": 3.268459947136648e-10,
+          "trace_I_slack": -5.987343953961499e-11
+        },
+        "max_equality_residuals": {},
+        "scaled_dual_minimum_eigenvalues": {},
+        "max_symmetry_error": 0.0
+      },
+      "projected": {
+        "objective": 0.37499999989988525,
+        "minimum_eigenvalues": {
+          "variables": 0.0,
+          "trace_F_slack": 3.268461057359673e-10,
+          "trace_I_slack": -5.987343953961499e-11
+        },
+        "max_equality_residuals": {},
+        "scaled_dual_minimum_eigenvalues": {},
+        "max_symmetry_error": 0.0,
+        "min_eigenvalue_G_minus_ggT": 2.220446049250313e-16,
+        "objective_change": -5.551115123125783e-17
+      }
+    },
+    {
+      "archive": "schur_simulations/results/validation/summary_validation_CLARABEL.json",
+      "skipped": true,
+      "reason": "Not an optimization archive",
+      "status": null
+    }
+  ]
+}

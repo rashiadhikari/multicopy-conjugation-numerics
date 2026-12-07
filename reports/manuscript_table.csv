@@ -1,0 +1,11 @@
+case,wrapped,coherent,full_primal,full_dual
+d4_k2_ell2,0.140625,0.16118,0.16118,0.16118
+d4_k3_ell2,0.32792,0.32792,0.32792,0.32792
+d4_k4_ell2,0.47266,0.47266,pending,0.47266
+d4_k5_ell2,0.66739,pending,pending,pending
+d4_k1_ell3,0.003906,0.01012,0.01012,0.01012
+d4_k2_ell3,0.05460,0.05566,0.05566,0.05566
+d4_k3_ell3,0.11697,0.12293,pending,0.12293
+d4_k5_ell3,0.47266,pending,pending,pending
+d5_k3_ell2,0.160000,0.17371,0.17371,0.17371
+d5_k4_ell2,0.30794,0.30794,pending,0.30794

@@ -1,0 +1,67 @@
+{
+  "source_zip_sha256": "86795959583676b92fa3a79b1f2f6d6aa060db0f87eef317067e28817c182bc8",
+  "path_metadata_removed_from": {
+    "reports/accepted_results.json": "53d33e49a120276e316530463e77957d40750105291618b46332d23d03d5f859",
+    "table1_verification/fresh_runs/d4_k3_ell2_full_primal_CLARABEL.json": "2f7c8adb2ac387e60042e510aae986550c108adb6da299ddaf3c9d03290c2762",
+    "table1_verification/fresh_runs/d5_k3_ell2_full_dual_CLARABEL.json": "8cf1c9cb583a2edff34487256a4c3b1d65e8226194ce76d62e4316c07a9ee784",
+    "table1_verification/fresh_runs/d4_k1_ell3_coherent_CLARABEL.json": "4c756608342c8143673df21cf1c8814554b06bcb78ad63096863f95e9136450c",
+    "table1_verification/fresh_runs/d4_k2_ell2_full_dual_CLARABEL.json": "6466ce816c8668862ab7bda974a75d57ae149fee67da009b93989654069d7364",
+    "table1_verification/fresh_runs/d5_k4_ell2_coherent_CLARABEL.json": "430becccdb8d98eeb39678675d302946b6b19e166ad01f74efa4e35e8fe99c86",
+    "table1_verification/fresh_runs/d4_k2_ell2_full_primal_CLARABEL.json": "e5c95a239b18ae9937d8bdc879e1f917a4f34cb83847e2e9ff218e62b842ffb2",
+    "table1_verification/fresh_runs/d5_k3_ell2_full_primal_CLARABEL.json": "3a85e53d6e7cd9a28f44ee9a4cc290f5c54bb067e29361cf77fd12d1a721668f",
+    "table1_verification/fresh_runs/d4_k1_ell3_full_primal_CLARABEL.json": "fb9bc9fb1b73e681186e07aabe7d39a24c5841eecb8444a34c4bdf15417b9eb2",
+    "table1_verification/fresh_runs/d4_k3_ell3_full_dual_CLARABEL.json": "e9c1aa329e88fc840262cb1cfa7825dd4c7ee13e00ef7cef28ec6cdc55c0621f",
+    "table1_verification/fresh_runs/d5_k3_ell2_coherent_CLARABEL.json": "4fd0b28e7da9ac156c1765a6f086c317246a7bd81c9a445a4677c060d67aae0e",
+    "table1_verification/fresh_runs/d4_k4_ell2_coherent_SCS.json": "e7635b312af3076b239644f8dd991a802493fac629c10dc77f5408fa7e5b9530",
+    "table1_verification/fresh_runs/d4_k4_ell2_full_dual_SCS.json": "0ad1b9d138aa4d8191daf39d10d3b2ea29e495341c0785cc92ab7840210dde04",
+    "table1_verification/fresh_runs/d4_k2_ell2_coherent_CLARABEL.json": "c240ef5cd2f1efbf0c48d7a906f602a9a8b441ac4707fffa3671e33a86b2783d",
+    "table1_verification/fresh_runs/d4_k2_ell3_full_dual_CLARABEL.json": "840bac15f33e33bb0858e2ecd5196a5dcff4d3922baccf92b8a0c183fa05cbee",
+    "table1_verification/fresh_runs/d4_k1_ell3_full_dual_CLARABEL.json": "a9e0adaad6313de2d7293edab5d1ff7f7934cdfc1168497ac4511e9a7e63f97a",
+    "table1_verification/fresh_runs/d4_k2_ell3_full_primal_CLARABEL.json": "203763e49c2ac67508b24714a84f58fd2ff4a584f971b47826ad02b530e02cef",
+    "table1_verification/fresh_runs/d4_k3_ell3_coherent_CLARABEL.json": "cc5a107f4dc113267302f55057e9c5a98982212316c1cfee5bae78ff1a9a8545",
+    "table1_verification/fresh_runs/d4_k3_ell2_coherent_CLARABEL.json": "b020faae36bf09b2ea08fed2744486f85646608a3e2e6a97d2c29a69d076bccc",
+    "table1_verification/fresh_runs/d4_k3_ell2_full_dual_CLARABEL.json": "31cc3d83c8a014288c652eb33f370ee3110a6aaba2be3858815eb95c1698e34f",
+    "table1_verification/fresh_runs/d5_k4_ell2_full_dual_SCS.json": "b5a0e97d7a9e9e73cfc6e1ce74aae42361c0003e54a827a5667645da0a9ab087",
+    "table1_verification/fresh_runs/d4_k2_ell3_coherent_CLARABEL.json": "f271e729b22daedc02639042495092c7ccd578231a2fbee74c8855ab851f1277"
+  },
+  "published_ledger_sha256": "6f000ab7b2836a0486423e0ee492f42d0e00715bbc42409b0d0c6f7a58ce88b6",
+  "path_migration": {
+    "previous_published_ledger_sha256": "fc2d11cb49b8175dfa61a8624177de0db0a9848114f2b5373064ab210154a126",
+    "note": "Renamed the simulation and verification directories and updated references to them. Only path metadata changed in solver outputs; numerical contents and production modules are unchanged. Historical driver and runner hashes record the scripts used when the runs were made.",
+    "archives_with_updated_path_metadata": {
+      "schur_simulations/results/solver_refinement/d4_k4_ell2_coherent_low_regularization_CLARABEL.json": {
+        "before_rename_sha256": "9ff55f47bebb36f6530c4d679ae64392f706de01096b85bf86b674b5bbdef5cf",
+        "after_rename_sha256": "24a61394445d608d4715c33a334b91422397d322fef50175bfea7897cb642944"
+      },
+      "schur_simulations/results/solver_refinement/d4_k4_ell2_coherent_no_chordal_CLARABEL.json": {
+        "before_rename_sha256": "fa46efd6b10309b976d0e5a0db5a966fca440b22ce53d87db18e10fb98bdc80d",
+        "after_rename_sha256": "bbfc6f2661845512e5e566512647dd2e07388d7db928335ee2d7726de17fc642"
+      },
+      "schur_simulations/results/solver_refinement/d4_k4_ell2_coherent_no_equilibration_CLARABEL.json": {
+        "before_rename_sha256": "64834614bb5db5e01581eeacfba4b51edd3f6f29a451584f080066691d9007f1",
+        "after_rename_sha256": "b2034ec75221010679a33ce0ea1b2658c873ec46730de5aaff3cb35d9b6cf876"
+      },
+      "schur_simulations/results/solver_refinement/d4_k4_ell2_coherent_qdldl_CLARABEL.json": {
+        "before_rename_sha256": "ef2481ed95635f820d6f198c3a1f91eb98adbd3f7b5c224a9fdbd155f1b3297a",
+        "after_rename_sha256": "f5130f804cde275e3f387edfa33f0049faa9418eb33a6ac084201e3949ca45c6"
+      },
+      "schur_simulations/results/solver_refinement/d4_k4_ell2_coherent_refinement_CLARABEL.json": {
+        "before_rename_sha256": "ef10c69a19ae2c74fdd3a50a07181b2abb232e6d8652358072b4bb51c233260b",
+        "after_rename_sha256": "2facbe7cd91c87eb2884339ea784b2a07ab9e8b2b15f78b7b3292ba168ebcb57"
+      },
+      "schur_simulations/results/solver_refinement/d5_k4_ell2_coherent_low_regularization_CLARABEL.json": {
+        "before_rename_sha256": "0f733e3ba23b8367fcebe11291df09cf0454fa739832ba56377f38fd87234a6c",
+        "after_rename_sha256": "2ee62128d07c8286a057df6fb93c610d58c40f1ca8a7c285cc036bc263eb4464"
+      },
+      "schur_simulations/results/solver_refinement/d5_k4_ell2_coherent_qdldl_CLARABEL.json": {
+        "before_rename_sha256": "32d24dd0cccca40962c0c2a2d7b30a08d7c9e4e4a32b1bca9fb3bd07f6aaf98d",
+        "after_rename_sha256": "a4aac5453695b3fc757bc12060542559204bf990c93f893142cc436e29913257"
+      },
+      "schur_simulations/results/solver_refinement/d5_k4_ell2_coherent_refinement_CLARABEL.json": {
+        "before_rename_sha256": "7deb2ccf25fd0a4590c155247e94c0dad2e4089139dc226dfc53b6885ce48414",
+        "after_rename_sha256": "e5e3cfe942dea9e0d839d1cf52bec2599054cc9467530352c681096bd636605b"
+      }
+    },
+    "source_package_before_rename_sha256": "9d9ad54857aea923bfd707d77e8626b5796871b1d03a3e86dae027b58dd61ea6"
+  }
+}
