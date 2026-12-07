@@ -1,0 +1,50 @@
+{
+  "schema_version": "split-schur-batch-record-v1",
+  "parameters": {
+    "d": 4,
+    "k": 2,
+    "ell": 3,
+    "mode": "all",
+    "formulation": "coherent_primal"
+  },
+  "solver": "CLARABEL",
+  "solver_options": {
+    "tol_gap_abs": 1e-09,
+    "tol_gap_rel": 1e-09,
+    "tol_feas": 1e-09,
+    "max_iter": 500
+  },
+  "source_sha256": {
+    "coherent_lambda_sdp.py": "3a26878014044bf1f4d012c8f128c6258027ae30ca2a3463633686aeeb0d951a",
+    "coherent_lambda_sdp_interactive.py": "05160acb47341ff7e2535745652de04e2a3b68d6120d41c846fa51ad644b0f1a",
+    "coherent_models.py": "3a4e8e5b402aab2be9aa2b495cc419f2d5db69994b2058ae65d59e70812ddca2",
+    "export_coherent_decomposition.py": "67b4e9e864006234c02f702fb0673fce72c0cf65b8f41ba1705abc41a30dbc69",
+    "full_covariant_schur_sdp.py": "f181a0e0adeb06a6cf189da5de96a8561558af06a6e30374db223c094e217435",
+    "full_models.py": "000d501ba7059448c96ad2f2a39ee2be7bf1ea8f33f552e02b94cf733b0ea04f",
+    "run_simulations.py": "73beb1c95fdeec1540bc47cc0ca0b0d4cf5c5c560a5b3d16a02850ffef8a9627",
+    "schur_data.py": "813e219117e19233bc67c4e7400acbdbae9f9af709a2e5f78a0bbf352dc5b481",
+    "solver_common.py": "ba09e9d3e9f1e2c79fad4031a9c150ad78e6684635a9c076a0dd94e53281b574"
+  },
+  "status": "estimated",
+  "reason": "No optimization was run",
+  "objective_value": null,
+  "diagnostics": {
+    "validation_passed": false,
+    "acceptance_tolerance": 2e-06
+  },
+  "resource_estimate": {
+    "formulation": "coherent_primal",
+    "scalar_variables": 144,
+    "psd_blocks": 27,
+    "max_psd_dimension": 6,
+    "psd_entries": 482,
+    "equality_entries": 0,
+    "dense_psd_storage_bytes": 3856
+  },
+  "batch_case_id": "d4_k2_ell3",
+  "batch_method": "coherent",
+  "batch_policy": {
+    "allow_large": false,
+    "estimate_only": true
+  }
+}

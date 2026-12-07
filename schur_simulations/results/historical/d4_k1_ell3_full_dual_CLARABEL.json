@@ -1,0 +1,896 @@
+{
+  "schema_version": "split-schur-sdp-v1",
+  "parameters": {
+    "d": 4,
+    "k": 1,
+    "ell": 3,
+    "mode": "all",
+    "formulation": "full_dual"
+  },
+  "conventions": {
+    "ordering": "IP:OF",
+    "global_order": "IPOF",
+    "basis": "real_split_Sk_x_Sell",
+    "index_origin": 0,
+    "choi_normalization": "unnormalized",
+    "label_order": [
+      "alpha",
+      "u",
+      "beta",
+      "a",
+      "r"
+    ],
+    "label_enumeration": [
+      "alpha",
+      "beta",
+      "r",
+      "a",
+      "u"
+    ],
+    "basis_gauge": "An arbitrary fixed real orthonormal subgroup-adapted basis, paired on IP and OF; no computational-basis intertwiners are supplied."
+  },
+  "status": "optimal",
+  "solver": "CLARABEL",
+  "solver_options": {
+    "tol_gap_abs": 1e-09,
+    "tol_gap_rel": 1e-09,
+    "tol_feas": 1e-09,
+    "max_iter": 500
+  },
+  "objective_value": 0.010116648385680653,
+  "elapsed_seconds": 0.03709899995010346,
+  "diagnostics": {
+    "validation_passed": true,
+    "acceptance_tolerance": 2e-06,
+    "max_constraint_violation": 0.0,
+    "constraint_violations": {
+      "omega_domination": 0.0,
+      "causal_domination": 0.0
+    },
+    "physical_expression_checks": {
+      "omega_domination": {
+        "min_slack_eigenvalue": 1.7572474219550897e-12
+      },
+      "causal_domination": {
+        "min_slack_eigenvalue": 2.344663485175265e-12
+      }
+    },
+    "min_eigenvalue": 1.7572474219550897e-12,
+    "objective_recomputed": 0.010116648385680655,
+    "objective_discrepancy": 1.734723475976807e-18,
+    "qualification": "Numerical feasibility checks; no interval-arithmetic certificate.",
+    "analytical_checks": {
+      "within_unit_interval": true,
+      "above_constructive_lower_bound": true
+    }
+  },
+  "analytical_comparisons": {
+    "scalar_path_upper_bound": {
+      "exact": "1/16",
+      "value": 0.0625
+    },
+    "scalar_path_maximizers": [
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "antisymmetric_branch_lower_bound": {
+      "exact": "1/256",
+      "value": 0.00390625
+    },
+    "antisymmetric_completed_lower_bound": {
+      "exact": "271/65536",
+      "value": 0.0041351318359375
+    },
+    "sector_complement": {
+      "s": 1,
+      "q": 1,
+      "formal_q": 1,
+      "unused_queries": 0,
+      "core_exists": true,
+      "allowed_shapes": [
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "allowed_dimension": 4,
+      "p": {
+        "exact": "1/16",
+        "value": 0.0625
+      },
+      "branch_fidelity": {
+        "exact": "1/256",
+        "value": 0.00390625
+      },
+      "completed_mixed_fidelity": {
+        "exact": "271/65536",
+        "value": 0.0041351318359375
+      }
+    },
+    "known_exact_optimum": null
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "cvxpy": "1.9.3",
+      "clarabel": "0.11.1",
+      "scs": "3.2.11"
+    },
+    "installed_solvers": [
+      "CLARABEL",
+      "SCS",
+      "SCIPY",
+      "HIGHS",
+      "OSQP"
+    ]
+  },
+  "source_sha256": {
+    "coherent_lambda_sdp.py": "3a26878014044bf1f4d012c8f128c6258027ae30ca2a3463633686aeeb0d951a",
+    "coherent_lambda_sdp_interactive.py": "05160acb47341ff7e2535745652de04e2a3b68d6120d41c846fa51ad644b0f1a",
+    "coherent_models.py": "3a4e8e5b402aab2be9aa2b495cc419f2d5db69994b2058ae65d59e70812ddca2",
+    "export_coherent_decomposition.py": "67b4e9e864006234c02f702fb0673fce72c0cf65b8f41ba1705abc41a30dbc69",
+    "full_covariant_schur_sdp.py": "f181a0e0adeb06a6cf189da5de96a8561558af06a6e30374db223c094e217435",
+    "full_models.py": "000d501ba7059448c96ad2f2a39ee2be7bf1ea8f33f552e02b94cf733b0ea04f",
+    "run_simulations.py": "73beb1c95fdeec1540bc47cc0ca0b0d4cf5c5c560a5b3d16a02850ffef8a9627",
+    "schur_data.py": "813e219117e19233bc67c4e7400acbdbae9f9af709a2e5f78a0bbf352dc5b481",
+    "solver_common.py": "ba09e9d3e9f1e2c79fad4031a9c150ad78e6684635a9c076a0dd94e53281b574"
+  },
+  "model_metadata": {
+    "formulation": "full_dual",
+    "ordering": "IP:OF",
+    "basis": "real_split_Sk_x_Sell",
+    "resource_estimate": {
+      "formulation": "full_dual",
+      "scalar_variables": 22,
+      "psd_blocks": 30,
+      "max_psd_dimension": 9,
+      "psd_entries": 600,
+      "equality_entries": 0,
+      "dense_psd_storage_bytes": 4800
+    },
+    "omega_constraint_scale": "d**(2*ell) * m_lambda",
+    "causal_constraint_scale": "d**ell",
+    "internal_variable_scaling": "H_lambdaalpha=d**(2*ell)*m_lambda*Y_lambdaalpha; W_beta=d**ell*Z_beta",
+    "independent_of_coherent_exactness": true
+  },
+  "split_manifest": {
+    "schema": "split-schur-ip-of-v1",
+    "parameters": {
+      "d": 4,
+      "k": 1,
+      "ell": 3,
+      "N": 4
+    },
+    "tensor_order": "IP:OF",
+    "basis": "paired real S_k x S_ell split matrix units",
+    "index_base": 0,
+    "label_order": [
+      "alpha",
+      "beta",
+      "r",
+      "a",
+      "u"
+    ],
+    "partition_order": "descending lexicographic",
+    "lr_copy_basis": "arbitrary fixed real orthonormal; paired on both sides",
+    "query_sectors": [
+      {
+        "shape": [
+          1
+        ],
+        "m": 4,
+        "f": 1
+      }
+    ],
+    "target_sectors": [
+      {
+        "shape": [
+          3
+        ],
+        "m": 20,
+        "f": 1
+      },
+      {
+        "shape": [
+          2,
+          1
+        ],
+        "m": 20,
+        "f": 2
+      },
+      {
+        "shape": [
+          1,
+          1,
+          1
+        ],
+        "m": 4,
+        "f": 1
+      }
+    ],
+    "sectors": [
+      {
+        "shape": [
+          4
+        ],
+        "m": 35,
+        "f": 1,
+        "labels": [
+          {
+            "alpha": [
+              1
+            ],
+            "u": 0,
+            "beta": [
+              3
+            ],
+            "a": 0,
+            "r": 0
+          }
+        ],
+        "trace_F_groups": [
+          {
+            "alpha": [
+              1
+            ],
+            "beta": [
+              3
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "shape": [
+          3,
+          1
+        ],
+        "m": 45,
+        "f": 3,
+        "labels": [
+          {
+            "alpha": [
+              1
+            ],
+            "u": 0,
+            "beta": [
+              3
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              1
+            ],
+            "u": 0,
+            "beta": [
+              2,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              1
+            ],
+            "u": 0,
+            "beta": [
+              2,
+              1
+            ],
+            "a": 1,
+            "r": 0
+          }
+        ],
+        "trace_F_groups": [
+          {
+            "alpha": [
+              1
+            ],
+            "beta": [
+              3
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              0
+            ]
+          },
+          {
+            "alpha": [
+              1
+            ],
+            "beta": [
+              2,
+              1
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              1
+            ]
+          },
+          {
+            "alpha": [
+              1
+            ],
+            "beta": [
+              2,
+              1
+            ],
+            "a": 1,
+            "r": 0,
+            "indices": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "shape": [
+          2,
+          2
+        ],
+        "m": 20,
+        "f": 2,
+        "labels": [
+          {
+            "alpha": [
+              1
+            ],
+            "u": 0,
+            "beta": [
+              2,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              1
+            ],
+            "u": 0,
+            "beta": [
+              2,
+              1
+            ],
+            "a": 1,
+            "r": 0
+          }
+        ],
+        "trace_F_groups": [
+          {
+            "alpha": [
+              1
+            ],
+            "beta": [
+              2,
+              1
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              0
+            ]
+          },
+          {
+            "alpha": [
+              1
+            ],
+            "beta": [
+              2,
+              1
+            ],
+            "a": 1,
+            "r": 0,
+            "indices": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "shape": [
+          2,
+          1,
+          1
+        ],
+        "m": 15,
+        "f": 3,
+        "labels": [
+          {
+            "alpha": [
+              1
+            ],
+            "u": 0,
+            "beta": [
+              2,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              1
+            ],
+            "u": 0,
+            "beta": [
+              2,
+              1
+            ],
+            "a": 1,
+            "r": 0
+          },
+          {
+            "alpha": [
+              1
+            ],
+            "u": 0,
+            "beta": [
+              1,
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          }
+        ],
+        "trace_F_groups": [
+          {
+            "alpha": [
+              1
+            ],
+            "beta": [
+              2,
+              1
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              0
+            ]
+          },
+          {
+            "alpha": [
+              1
+            ],
+            "beta": [
+              2,
+              1
+            ],
+            "a": 1,
+            "r": 0,
+            "indices": [
+              1
+            ]
+          },
+          {
+            "alpha": [
+              1
+            ],
+            "beta": [
+              1,
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "shape": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "m": 1,
+        "f": 1,
+        "labels": [
+          {
+            "alpha": [
+              1
+            ],
+            "u": 0,
+            "beta": [
+              1,
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          }
+        ],
+        "trace_F_groups": [
+          {
+            "alpha": [
+              1
+            ],
+            "beta": [
+              1,
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              0
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "shape": [
+        4
+      ],
+      "specht_dim": 1,
+      "unitary_dim": 35,
+      "labels": [
+        {
+          "alpha": [
+            1
+          ],
+          "u": 0,
+          "beta": [
+            3
+          ],
+          "a": 0,
+          "r": 0
+        }
+      ]
+    },
+    {
+      "shape": [
+        3,
+        1
+      ],
+      "specht_dim": 3,
+      "unitary_dim": 45,
+      "labels": [
+        {
+          "alpha": [
+            1
+          ],
+          "u": 0,
+          "beta": [
+            3
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            1
+          ],
+          "u": 0,
+          "beta": [
+            2,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            1
+          ],
+          "u": 0,
+          "beta": [
+            2,
+            1
+          ],
+          "a": 1,
+          "r": 0
+        }
+      ]
+    },
+    {
+      "shape": [
+        2,
+        2
+      ],
+      "specht_dim": 2,
+      "unitary_dim": 20,
+      "labels": [
+        {
+          "alpha": [
+            1
+          ],
+          "u": 0,
+          "beta": [
+            2,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            1
+          ],
+          "u": 0,
+          "beta": [
+            2,
+            1
+          ],
+          "a": 1,
+          "r": 0
+        }
+      ]
+    },
+    {
+      "shape": [
+        2,
+        1,
+        1
+      ],
+      "specht_dim": 3,
+      "unitary_dim": 15,
+      "labels": [
+        {
+          "alpha": [
+            1
+          ],
+          "u": 0,
+          "beta": [
+            2,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            1
+          ],
+          "u": 0,
+          "beta": [
+            2,
+            1
+          ],
+          "a": 1,
+          "r": 0
+        },
+        {
+          "alpha": [
+            1
+          ],
+          "u": 0,
+          "beta": [
+            1,
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        }
+      ]
+    },
+    {
+      "shape": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "specht_dim": 1,
+      "unitary_dim": 1,
+      "labels": [
+        {
+          "alpha": [
+            1
+          ],
+          "u": 0,
+          "beta": [
+            1,
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "Y": [
+      {
+        "key": [
+          [
+            4
+          ],
+          [
+            1
+          ]
+        ],
+        "matrix": {
+          "real": [
+            [
+              7.51342219003176e-06
+            ]
+          ]
+        }
+      },
+      {
+        "key": [
+          [
+            3,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "matrix": {
+          "real": [
+            [
+              7.875508238985507e-06,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              3.487724922263277e-05,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              3.487718585009836e-05
+            ]
+          ]
+        }
+      },
+      {
+        "key": [
+          [
+            2,
+            2
+          ],
+          [
+            1
+          ]
+        ],
+        "matrix": {
+          "real": [
+            [
+              3.18162793532801e-05,
+              0.0
+            ],
+            [
+              0.0,
+              3.174746141368081e-05
+            ]
+          ]
+        }
+      },
+      {
+        "key": [
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "matrix": {
+          "real": [
+            [
+              3.487726774973658e-05,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              3.4877200420779675e-05,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.000244140608615384
+            ]
+          ]
+        }
+      },
+      {
+        "key": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "matrix": {
+          "real": [
+            [
+              0.0002441406287162697
+            ]
+          ]
+        }
+      }
+    ],
+    "Z": [
+      {
+        "key": [
+          3
+        ],
+        "matrix": {
+          "real": [
+            [
+              3.1502035300605515e-05
+            ]
+          ]
+        }
+      },
+      {
+        "key": [
+          2,
+          1
+        ],
+        "matrix": {
+          "real": [
+            [
+              0.00013950907378873072,
+              0.0
+            ],
+            [
+              0.0,
+              0.00013950880446997034
+            ]
+          ]
+        }
+      },
+      {
+        "key": [
+          1,
+          1,
+          1
+        ],
+        "matrix": {
+          "real": [
+            [
+              0.0009765625286236306
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "rank_one_diagnostics": {},
+  "batch_case_id": "d4_k1_ell3",
+  "batch_method": "full_dual",
+  "batch_policy": {
+    "allow_large": false,
+    "estimate_only": false
+  }
+}
