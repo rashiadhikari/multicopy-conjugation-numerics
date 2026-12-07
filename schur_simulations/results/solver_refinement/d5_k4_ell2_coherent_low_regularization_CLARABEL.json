@@ -1,0 +1,6842 @@
+{
+  "schema_version": "split-schur-sdp-v1",
+  "parameters": {
+    "d": 5,
+    "k": 4,
+    "ell": 2,
+    "mode": "all",
+    "formulation": "coherent_primal"
+  },
+  "conventions": {
+    "ordering": "IP:OF",
+    "global_order": "IPOF",
+    "basis": "real_split_Sk_x_Sell",
+    "index_origin": 0,
+    "choi_normalization": "unnormalized",
+    "label_order": [
+      "alpha",
+      "u",
+      "beta",
+      "a",
+      "r"
+    ],
+    "label_enumeration": [
+      "alpha",
+      "beta",
+      "r",
+      "a",
+      "u"
+    ],
+    "basis_gauge": "An arbitrary fixed real orthonormal subgroup-adapted basis, paired on IP and OF; no computational-basis intertwiners are supplied."
+  },
+  "status": "optimal_inaccurate",
+  "solver": "CLARABEL",
+  "solver_options": {
+    "tol_gap_abs": 1e-10,
+    "tol_gap_rel": 1e-10,
+    "tol_feas": 1e-10,
+    "max_iter": 500,
+    "max_threads": 1,
+    "iterative_refinement_enable": true,
+    "iterative_refinement_reltol": 1e-14,
+    "iterative_refinement_abstol": 1e-14,
+    "iterative_refinement_max_iter": 50,
+    "static_regularization_constant": 1e-10,
+    "dynamic_regularization_eps": 1e-15,
+    "dynamic_regularization_delta": 1e-09
+  },
+  "objective_value": 0.30786659960198004,
+  "elapsed_seconds": 0.8554307499434799,
+  "diagnostics": {
+    "validation_passed": false,
+    "acceptance_tolerance": 2e-08,
+    "max_constraint_violation": 7.181457453153683e-07,
+    "constraint_violations": {
+      "psd_G": 1.8204401410464347e-07,
+      "psd_A": 0.0,
+      "trace_F_slack": 4.5333070684800266e-07,
+      "trace_I_slack": 7.181457453153683e-07
+    },
+    "physical_expression_checks": {
+      "trace_F_slack": {
+        "min_slack_eigenvalue": -4.5333070684800266e-07
+      },
+      "trace_I_slack": {
+        "min_slack_eigenvalue": -7.181457453153683e-07
+      }
+    },
+    "min_eigenvalue": -7.181457453153683e-07,
+    "objective_recomputed": 0.30786659960198004,
+    "objective_discrepancy": 0.0,
+    "qualification": "Numerical feasibility checks; no interval-arithmetic certificate.",
+    "analytical_checks": {
+      "within_unit_interval": true,
+      "below_analytical_upper": true,
+      "above_constructive_lower_bound": true
+    }
+  },
+  "analytical_comparisons": {
+    "scalar_path_upper_bound": {
+      "exact": "11/25",
+      "value": 0.44
+    },
+    "scalar_path_maximizers": [
+      [
+        2,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "antisymmetric_branch_lower_bound": null,
+    "antisymmetric_completed_lower_bound": null,
+    "sector_complement": {
+      "s": 1,
+      "q": 3,
+      "formal_q": 3,
+      "unused_queries": 1,
+      "core_exists": true,
+      "allowed_shapes": [
+        [
+          1,
+          1
+        ]
+      ],
+      "allowed_dimension": 10,
+      "p": {
+        "exact": "2/5",
+        "value": 0.4
+      },
+      "branch_fidelity": {
+        "exact": "4/25",
+        "value": 0.16
+      },
+      "completed_mixed_fidelity": {
+        "exact": "503/3125",
+        "value": 0.16096
+      }
+    },
+    "known_exact_optimum": null
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "cvxpy": "1.9.3",
+      "clarabel": "0.11.1",
+      "scs": "3.2.11"
+    },
+    "installed_solvers": [
+      "CLARABEL",
+      "SCS",
+      "SCIPY",
+      "HIGHS",
+      "OSQP"
+    ]
+  },
+  "source_sha256": {
+    "coherent_lambda_sdp.py": "3a26878014044bf1f4d012c8f128c6258027ae30ca2a3463633686aeeb0d951a",
+    "coherent_lambda_sdp_interactive.py": "05160acb47341ff7e2535745652de04e2a3b68d6120d41c846fa51ad644b0f1a",
+    "coherent_models.py": "3a4e8e5b402aab2be9aa2b495cc419f2d5db69994b2058ae65d59e70812ddca2",
+    "export_coherent_decomposition.py": "67b4e9e864006234c02f702fb0673fce72c0cf65b8f41ba1705abc41a30dbc69",
+    "full_covariant_schur_sdp.py": "f181a0e0adeb06a6cf189da5de96a8561558af06a6e30374db223c094e217435",
+    "full_models.py": "000d501ba7059448c96ad2f2a39ee2be7bf1ea8f33f552e02b94cf733b0ea04f",
+    "run_simulations.py": "73beb1c95fdeec1540bc47cc0ca0b0d4cf5c5c560a5b3d16a02850ffef8a9627",
+    "schur_data.py": "813e219117e19233bc67c4e7400acbdbae9f9af709a2e5f78a0bbf352dc5b481",
+    "solver_common.py": "ba09e9d3e9f1e2c79fad4031a9c150ad78e6684635a9c076a0dd94e53281b574"
+  },
+  "model_metadata": {
+    "formulation": "coherent_primal",
+    "resource_estimate": {
+      "formulation": "coherent_primal",
+      "scalar_variables": 794,
+      "psd_blocks": 72,
+      "max_psd_dimension": 48,
+      "psd_entries": 18696,
+      "equality_entries": 0,
+      "dense_psd_storage_bytes": 149568
+    },
+    "active_shapes": [
+      [
+        6
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        1,
+        1
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        2,
+        1
+      ],
+      [
+        3,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        2,
+        2
+      ],
+      [
+        2,
+        2,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "independent_of_coherent_exactness": false
+  },
+  "split_manifest": {
+    "schema": "split-schur-ip-of-v1",
+    "parameters": {
+      "d": 5,
+      "k": 4,
+      "ell": 2,
+      "N": 6
+    },
+    "tensor_order": "IP:OF",
+    "basis": "paired real S_k x S_ell split matrix units",
+    "index_base": 0,
+    "label_order": [
+      "alpha",
+      "beta",
+      "r",
+      "a",
+      "u"
+    ],
+    "partition_order": "descending lexicographic",
+    "lr_copy_basis": "arbitrary fixed real orthonormal; paired on both sides",
+    "query_sectors": [
+      {
+        "shape": [
+          4
+        ],
+        "m": 70,
+        "f": 1
+      },
+      {
+        "shape": [
+          3,
+          1
+        ],
+        "m": 105,
+        "f": 3
+      },
+      {
+        "shape": [
+          2,
+          2
+        ],
+        "m": 50,
+        "f": 2
+      },
+      {
+        "shape": [
+          2,
+          1,
+          1
+        ],
+        "m": 45,
+        "f": 3
+      },
+      {
+        "shape": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "m": 5,
+        "f": 1
+      }
+    ],
+    "target_sectors": [
+      {
+        "shape": [
+          2
+        ],
+        "m": 15,
+        "f": 1
+      },
+      {
+        "shape": [
+          1,
+          1
+        ],
+        "m": 10,
+        "f": 1
+      }
+    ],
+    "sectors": [
+      {
+        "shape": [
+          6
+        ],
+        "m": 210,
+        "f": 1,
+        "labels": [
+          {
+            "alpha": [
+              4
+            ],
+            "u": 0,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          }
+        ],
+        "trace_F_groups": [
+          {
+            "alpha": [
+              4
+            ],
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "shape": [
+          5,
+          1
+        ],
+        "m": 420,
+        "f": 5,
+        "labels": [
+          {
+            "alpha": [
+              4
+            ],
+            "u": 0,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              4
+            ],
+            "u": 0,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "u": 0,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "u": 1,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "u": 2,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          }
+        ],
+        "trace_F_groups": [
+          {
+            "alpha": [
+              4
+            ],
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              0
+            ]
+          },
+          {
+            "alpha": [
+              4
+            ],
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              1
+            ]
+          },
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "shape": [
+          4,
+          2
+        ],
+        "m": 420,
+        "f": 9,
+        "labels": [
+          {
+            "alpha": [
+              4
+            ],
+            "u": 0,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "u": 0,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "u": 1,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "u": 2,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "u": 0,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "u": 1,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "u": 2,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              2
+            ],
+            "u": 0,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              2
+            ],
+            "u": 1,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          }
+        ],
+        "trace_F_groups": [
+          {
+            "alpha": [
+              4
+            ],
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              0
+            ]
+          },
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "alpha": [
+              2,
+              2
+            ],
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              7,
+              8
+            ]
+          }
+        ]
+      },
+      {
+        "shape": [
+          4,
+          1,
+          1
+        ],
+        "m": 280,
+        "f": 10,
+        "labels": [
+          {
+            "alpha": [
+              4
+            ],
+            "u": 0,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "u": 0,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "u": 1,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "u": 2,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "u": 0,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "u": 1,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "u": 2,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "u": 0,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "u": 1,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "u": 2,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          }
+        ],
+        "trace_F_groups": [
+          {
+            "alpha": [
+              4
+            ],
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              0
+            ]
+          },
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              7,
+              8,
+              9
+            ]
+          }
+        ]
+      },
+      {
+        "shape": [
+          3,
+          3
+        ],
+        "m": 175,
+        "f": 5,
+        "labels": [
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "u": 0,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "u": 1,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "u": 2,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              2
+            ],
+            "u": 0,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              2
+            ],
+            "u": 1,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          }
+        ],
+        "trace_F_groups": [
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "alpha": [
+              2,
+              2
+            ],
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "shape": [
+          3,
+          2,
+          1
+        ],
+        "m": 280,
+        "f": 16,
+        "labels": [
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "u": 0,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "u": 1,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "u": 2,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "u": 0,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "u": 1,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "u": 2,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              2
+            ],
+            "u": 0,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              2
+            ],
+            "u": 1,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              2
+            ],
+            "u": 0,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              2
+            ],
+            "u": 1,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "u": 0,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "u": 1,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "u": 2,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "u": 0,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "u": 1,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "u": 2,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          }
+        ],
+        "trace_F_groups": [
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "alpha": [
+              2,
+              2
+            ],
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              6,
+              7
+            ]
+          },
+          {
+            "alpha": [
+              2,
+              2
+            ],
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              8,
+              9
+            ]
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              13,
+              14,
+              15
+            ]
+          }
+        ]
+      },
+      {
+        "shape": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "m": 70,
+        "f": 10,
+        "labels": [
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "u": 0,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "u": 1,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "u": 2,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "u": 0,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "u": 1,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "u": 2,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "u": 0,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "u": 1,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "u": 2,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "u": 0,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          }
+        ],
+        "trace_F_groups": [
+          {
+            "alpha": [
+              3,
+              1
+            ],
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              6,
+              7,
+              8
+            ]
+          },
+          {
+            "alpha": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              9
+            ]
+          }
+        ]
+      },
+      {
+        "shape": [
+          2,
+          2,
+          2
+        ],
+        "m": 50,
+        "f": 5,
+        "labels": [
+          {
+            "alpha": [
+              2,
+              2
+            ],
+            "u": 0,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              2
+            ],
+            "u": 1,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "u": 0,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "u": 1,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "u": 2,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          }
+        ],
+        "trace_F_groups": [
+          {
+            "alpha": [
+              2,
+              2
+            ],
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              0,
+              1
+            ]
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "shape": [
+          2,
+          2,
+          1,
+          1
+        ],
+        "m": 45,
+        "f": 9,
+        "labels": [
+          {
+            "alpha": [
+              2,
+              2
+            ],
+            "u": 0,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              2
+            ],
+            "u": 1,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "u": 0,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "u": 1,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "u": 2,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "u": 0,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "u": 1,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "u": 2,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "u": 0,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          }
+        ],
+        "trace_F_groups": [
+          {
+            "alpha": [
+              2,
+              2
+            ],
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              0,
+              1
+            ]
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "alpha": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              8
+            ]
+          }
+        ]
+      },
+      {
+        "shape": [
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "m": 5,
+        "f": 5,
+        "labels": [
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "u": 0,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "u": 1,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "u": 2,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "u": 0,
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0
+          },
+          {
+            "alpha": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "u": 0,
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0
+          }
+        ],
+        "trace_F_groups": [
+          {
+            "alpha": [
+              2,
+              1,
+              1
+            ],
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "alpha": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "beta": [
+              2
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              3
+            ]
+          },
+          {
+            "alpha": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "beta": [
+              1,
+              1
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              4
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "shape": [
+        6
+      ],
+      "specht_dim": 1,
+      "unitary_dim": 210,
+      "labels": [
+        {
+          "alpha": [
+            4
+          ],
+          "u": 0,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        }
+      ],
+      "G": {
+        "real": [
+          [
+            3.629921360894312e-07
+          ]
+        ]
+      },
+      "A": {
+        "real": [
+          [
+            1.3674003284867589e-06
+          ]
+        ]
+      },
+      "objective_contribution": 1.219653577260489e-07
+    },
+    {
+      "shape": [
+        5,
+        1
+      ],
+      "specht_dim": 5,
+      "unitary_dim": 420,
+      "labels": [
+        {
+          "alpha": [
+            4
+          ],
+          "u": 0,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            4
+          ],
+          "u": 0,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            3,
+            1
+          ],
+          "u": 0,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            3,
+            1
+          ],
+          "u": 1,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            3,
+            1
+          ],
+          "u": 2,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        }
+      ],
+      "G": {
+        "real": [
+          [
+            8.683292979278856e-08,
+            1.4263218417863944e-07,
+            1.3240460800065458e-07,
+            1.324046955706393e-07,
+            1.4145849005034465e-07
+          ],
+          [
+            1.4263218417863944e-07,
+            -2.7802661911159094e-09,
+            1.0101127767880563e-07,
+            1.0101134447203387e-07,
+            1.0782576734247905e-07
+          ],
+          [
+            1.3240460800065458e-07,
+            1.0101127767880563e-07,
+            7.674610095065506e-08,
+            4.6850960730953336e-08,
+            5.0043825336223444e-08
+          ],
+          [
+            1.324046955706393e-07,
+            1.0101134447203387e-07,
+            4.6850960730953336e-08,
+            7.673031693151262e-08,
+            5.005589516177146e-08
+          ],
+          [
+            1.4145849005034465e-07,
+            1.0782576734247905e-07,
+            5.0043825336223444e-08,
+            5.005589516177146e-08,
+            9.556984944659848e-08
+          ]
+        ]
+      },
+      "A": {
+        "real": [
+          [
+            6.723819394019259e-07,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            6.69441519757503e-08,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            5.512610184273456e-07,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            5.512611230874309e-07,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            6.57222428952988e-07
+          ]
+        ]
+      },
+      "objective_contribution": 1.5755020027995551e-06
+    },
+    {
+      "shape": [
+        4,
+        2
+      ],
+      "specht_dim": 9,
+      "unitary_dim": 420,
+      "labels": [
+        {
+          "alpha": [
+            4
+          ],
+          "u": 0,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            3,
+            1
+          ],
+          "u": 0,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            3,
+            1
+          ],
+          "u": 1,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            3,
+            1
+          ],
+          "u": 2,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            3,
+            1
+          ],
+          "u": 0,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            3,
+            1
+          ],
+          "u": 1,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            3,
+            1
+          ],
+          "u": 2,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            2
+          ],
+          "u": 0,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            2
+          ],
+          "u": 1,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        }
+      ],
+      "G": {
+        "real": [
+          [
+            1.0878207182620489e-07,
+            1.6552166347593782e-07,
+            1.655083948991161e-07,
+            1.7100889790591141e-07,
+            1.4955629704137765e-07,
+            1.4998465140489944e-07,
+            1.2182345142970539e-07,
+            1.711431072464736e-07,
+            1.7584611976460614e-07
+          ],
+          [
+            1.6552166347593782e-07,
+            7.766217683809484e-08,
+            5.5701972699316445e-08,
+            5.761552037066527e-08,
+            1.006652916273976e-07,
+            1.0095598049172162e-07,
+            8.199985603230675e-08,
+            1.1521389869303752e-07,
+            1.1838614712000013e-07
+          ],
+          [
+            1.655083948991161e-07,
+            5.5701972699316445e-08,
+            7.765570836735618e-08,
+            5.756423059478234e-08,
+            1.0065708022268507e-07,
+            1.0094776816262018e-07,
+            8.199312381348338e-08,
+            1.1520456253362207e-07,
+            1.1837654097629331e-07
+          ],
+          [
+            1.7100889790591141e-07,
+            5.761552037066527e-08,
+            5.756423059478234e-08,
+            8.771882212875868e-08,
+            1.0411742834610985e-07,
+            1.0441466332539752e-07,
+            8.47745198695098e-08,
+            1.1910156090518668e-07,
+            1.223552874442936e-07
+          ],
+          [
+            1.4955629704137765e-07,
+            1.006652916273976e-07,
+            1.0065708022268507e-07,
+            1.0411742834610985e-07,
+            3.974558830469913e-09,
+            6.598620300871293e-08,
+            3.6962933562477615e-08,
+            1.0413084399010553e-07,
+            1.0696936191279718e-07
+          ],
+          [
+            1.4998465140489944e-07,
+            1.0095598049172162e-07,
+            1.0094776816262018e-07,
+            1.0441466332539752e-07,
+            6.598620300871293e-08,
+            4.221576319956457e-09,
+            3.7313818797364173e-08,
+            1.0443225843137805e-07,
+            1.0727947115445131e-07
+          ],
+          [
+            1.2182345142970539e-07,
+            8.199985603230675e-08,
+            8.199312381348338e-08,
+            8.47745198695098e-08,
+            3.6962933562477615e-08,
+            3.7313818797364173e-08,
+            -1.8812289994322067e-08,
+            8.478775055350163e-08,
+            8.710972950415639e-08
+          ],
+          [
+            1.711431072464736e-07,
+            1.1521389869303752e-07,
+            1.1520456253362207e-07,
+            1.1910156090518668e-07,
+            1.0413084399010553e-07,
+            1.0443225843137805e-07,
+            8.478775055350163e-08,
+            3.376795215594221e-08,
+            6.11287994474241e-08
+          ],
+          [
+            1.7584611976460614e-07,
+            1.1838614712000013e-07,
+            1.1837654097629331e-07,
+            1.223552874442936e-07,
+            1.0696936191279718e-07,
+            1.0727947115445131e-07,
+            8.710972950415639e-08,
+            6.11287994474241e-08,
+            4.1068538441414446e-08
+          ]
+        ]
+      },
+      "A": {
+        "real": [
+          [
+            7.123551898036487e-07,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            5.94720301190866e-07,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            5.947266533318046e-07,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            5.92916469849644e-07,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            4.5165695999035955e-08,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            4.516667538061852e-08,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            4.537365995038475e-08,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            5.154724270327222e-07,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            5.840505661680637e-07
+          ]
+        ]
+      },
+      "objective_contribution": 5.395566952225986e-06
+    },
+    {
+      "shape": [
+        4,
+        1,
+        1
+      ],
+      "specht_dim": 10,
+      "unitary_dim": 280,
+      "labels": [
+        {
+          "alpha": [
+            4
+          ],
+          "u": 0,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            3,
+            1
+          ],
+          "u": 0,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            3,
+            1
+          ],
+          "u": 1,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            3,
+            1
+          ],
+          "u": 2,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            3,
+            1
+          ],
+          "u": 0,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            3,
+            1
+          ],
+          "u": 1,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            3,
+            1
+          ],
+          "u": 2,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            1,
+            1
+          ],
+          "u": 0,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            1,
+            1
+          ],
+          "u": 1,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            1,
+            1
+          ],
+          "u": 2,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        }
+      ],
+      "G": {
+        "real": [
+          [
+            3.942898513899269e-08,
+            1.9528923733528855e-07,
+            1.9528917030813415e-07,
+            1.9806749897824502e-07,
+            1.5337392957791844e-07,
+            1.5358755868450487e-07,
+            1.2475057702407546e-07,
+            1.4393188353994234e-07,
+            1.4393338876772464e-07,
+            1.4772744978494014e-07
+          ],
+          [
+            1.9528923733528855e-07,
+            2.552174205202122e-07,
+            1.0075051691091169e-07,
+            1.020082939952334e-07,
+            1.5769940648133159e-07,
+            1.579180552021925e-07,
+            1.2840648574650028e-07,
+            1.4831867634837447e-07,
+            1.483202180026197e-07,
+            1.5228097342056183e-07
+          ],
+          [
+            1.9528917030813415e-07,
+            1.0075051691091169e-07,
+            2.552363029270006e-07,
+            1.0200676618607574e-07,
+            1.576993520687842e-07,
+            1.579180007866741e-07,
+            1.284064409909613e-07,
+            1.4831862540716809e-07,
+            1.4832016706138817e-07,
+            1.5228092105792553e-07
+          ],
+          [
+            1.9806749897824502e-07,
+            1.020082939952334e-07,
+            1.0200676618607574e-07,
+            2.6203660350101887e-07,
+            1.5992680913361137e-07,
+            1.6014585482980444e-07,
+            1.3016938112968335e-07,
+            1.5025636148663348e-07,
+            1.5025790551231832e-07,
+            1.542449843847064e-07
+          ],
+          [
+            1.5337392957791844e-07,
+            1.5769940648133159e-07,
+            1.576993520687842e-07,
+            1.5992680913361137e-07,
+            5.2072038477430865e-08,
+            8.957135154985319e-08,
+            5.01179218012039e-08,
+            1.1619883758592339e-07,
+            1.1620005938620349e-07,
+            1.1926639518308628e-07
+          ],
+          [
+            1.5358755868450487e-07,
+            1.579180552021925e-07,
+            1.579180007866741e-07,
+            1.6014585482980444e-07,
+            8.957135154985319e-08,
+            5.210936443401182e-08,
+            5.040409212566296e-08,
+            1.1636103128244799e-07,
+            1.1636225314854382e-07,
+            1.194330972658783e-07
+          ],
+          [
+            1.2475057702407546e-07,
+            1.2840648574650028e-07,
+            1.284064409909613e-07,
+            1.3016938112968335e-07,
+            5.01179218012039e-08,
+            5.040409212566296e-08,
+            2.1269213622953156e-08,
+            9.456879300059502e-08,
+            9.456979774219331e-08,
+            9.707395904352686e-08
+          ],
+          [
+            1.4393188353994234e-07,
+            1.4831867634837447e-07,
+            1.4831862540716809e-07,
+            1.5025636148663348e-07,
+            1.1619883758592339e-07,
+            1.1636103128244799e-07,
+            9.456879300059502e-08,
+            6.16230880390225e-08,
+            5.4605283274929874e-08,
+            5.6025662029317544e-08
+          ],
+          [
+            1.4393338876772464e-07,
+            1.483202180026197e-07,
+            1.4832016706138817e-07,
+            1.5025790551231832e-07,
+            1.1620005938620349e-07,
+            1.1636225314854382e-07,
+            9.456979774219331e-08,
+            5.4605283274929874e-08,
+            6.162337093301217e-08,
+            5.598402159951006e-08
+          ],
+          [
+            1.4772744978494014e-07,
+            1.5228097342056183e-07,
+            1.5228092105792553e-07,
+            1.542449843847064e-07,
+            1.1926639518308628e-07,
+            1.194330972658783e-07,
+            9.707395904352686e-08,
+            5.6025662029317544e-08,
+            5.598402159951006e-08,
+            6.965725925385182e-08
+          ]
+        ]
+      },
+      "A": {
+        "real": [
+          [
+            1.270753969091409e-07,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0765290075866811e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0765246370314161e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0752389084768978e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.1446722928275553e-07,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.1446845614586739e-07,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.1502258636794581e-07,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            8.602490966628304e-07,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            8.602467917269328e-07,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            9.266094957441721e-07
+          ]
+        ]
+      },
+      "objective_contribution": 5.7016819055498284e-06
+    },
+    {
+      "shape": [
+        3,
+        3
+      ],
+      "specht_dim": 5,
+      "unitary_dim": 175,
+      "labels": [
+        {
+          "alpha": [
+            3,
+            1
+          ],
+          "u": 0,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            3,
+            1
+          ],
+          "u": 1,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            3,
+            1
+          ],
+          "u": 2,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            2
+          ],
+          "u": 0,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            2
+          ],
+          "u": 1,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        }
+      ],
+      "G": {
+        "real": [
+          [
+            7.339160205987786e-07,
+            1.8922164258297656e-07,
+            1.892648974442207e-07,
+            2.1551391589916583e-07,
+            2.202687346701767e-07
+          ],
+          [
+            1.8922164258297656e-07,
+            6.159432862573417e-07,
+            1.6907381972284873e-07,
+            1.927656297772062e-07,
+            1.9702054395997633e-07
+          ],
+          [
+            1.892648974442207e-07,
+            1.6907381972284873e-07,
+            6.159314311979547e-07,
+            1.9276254194854576e-07,
+            1.9701738956380827e-07
+          ],
+          [
+            2.1551391589916583e-07,
+            1.927656297772062e-07,
+            1.9276254194854576e-07,
+            4.196545990972142e-08,
+            5.65375103299877e-08
+          ],
+          [
+            2.202687346701767e-07,
+            1.9702054395997633e-07,
+            1.9701738956380827e-07,
+            5.65375103299877e-08,
+            4.821021231735721e-08
+          ]
+        ]
+      },
+      "A": {
+        "real": [
+          [
+            1.9959941398310423e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.7285041967311061e-06,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.7285052923616653e-06,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            2.6088468333920317e-07,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2.9061292426851347e-07
+          ]
+        ]
+      },
+      "objective_contribution": 1.5945607053821142e-06
+    },
+    {
+      "shape": [
+        3,
+        2,
+        1
+      ],
+      "specht_dim": 16,
+      "unitary_dim": 280,
+      "labels": [
+        {
+          "alpha": [
+            3,
+            1
+          ],
+          "u": 0,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            3,
+            1
+          ],
+          "u": 1,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            3,
+            1
+          ],
+          "u": 2,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            3,
+            1
+          ],
+          "u": 0,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            3,
+            1
+          ],
+          "u": 1,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            3,
+            1
+          ],
+          "u": 2,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            2
+          ],
+          "u": 0,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            2
+          ],
+          "u": 1,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            2
+          ],
+          "u": 0,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            2
+          ],
+          "u": 1,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            1,
+            1
+          ],
+          "u": 0,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            1,
+            1
+          ],
+          "u": 1,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            1,
+            1
+          ],
+          "u": 2,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            1,
+            1
+          ],
+          "u": 0,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            1,
+            1
+          ],
+          "u": 1,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            1,
+            1
+          ],
+          "u": 2,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        }
+      ],
+      "G": {
+        "real": [
+          [
+            3.3245240767624753e-07,
+            1.25016248775039e-07,
+            1.2909556805025812e-07,
+            1.9081698019880532e-07,
+            1.9095529405114193e-07,
+            1.5512493113315744e-07,
+            2.2413759971113733e-07,
+            2.2890818714215893e-07,
+            1.8698402387916062e-07,
+            1.6548413958336022e-07,
+            1.738806216136194e-07,
+            1.7430370959834656e-07,
+            1.7389184296993157e-07,
+            1.501497586135388e-07,
+            1.3022801582799945e-07,
+            1.501685267244115e-07
+          ],
+          [
+            1.25016248775039e-07,
+            3.324541629316026e-07,
+            1.2909500602582815e-07,
+            1.90813556344451e-07,
+            1.909518701004349e-07,
+            1.5512214930992881e-07,
+            2.2413362455353952e-07,
+            2.289041578676072e-07,
+            1.8698066885649403e-07,
+            1.654811426687765e-07,
+            1.7387752750324196e-07,
+            1.7430063332321616e-07,
+            1.738887488516254e-07,
+            1.5014705138399188e-07,
+            1.3022564656982458e-07,
+            1.5016581948181892e-07
+          ],
+          [
+            1.2909556805025812e-07,
+            1.2909500602582815e-07,
+            3.5434979172029705e-07,
+            1.9740480871360406e-07,
+            1.9754604293756323e-07,
+            1.6043577356379709e-07,
+            2.315952504790347e-07,
+            2.3665220417481192e-07,
+            1.9346366003436524e-07,
+            1.7114310240337595e-07,
+            1.796830123632145e-07,
+            1.8022061232086059e-07,
+            1.7969446584831884e-07,
+            1.5531006005212298e-07,
+            1.3466744811095373e-07,
+            1.5532921911705903e-07
+          ],
+          [
+            1.9081698019880532e-07,
+            1.90813556344451e-07,
+            1.9740480871360406e-07,
+            6.668294081688347e-08,
+            1.0641695934381195e-07,
+            5.901478097249542e-08,
+            1.7092103547439999e-07,
+            1.747627632954227e-07,
+            1.4277344122545186e-07,
+            1.262035254806489e-07,
+            1.3256657061815461e-07,
+            1.3305677376045723e-07,
+            1.32575298309835e-07,
+            1.1456197832127293e-07,
+            9.927335767588208e-08,
+            1.1457657582046784e-07
+          ],
+          [
+            1.9095529405114193e-07,
+            1.909518701004349e-07,
+            1.9754604293756323e-07,
+            1.0641695934381195e-07,
+            6.675897045789595e-08,
+            5.888784733870018e-08,
+            1.7104593653799394e-07,
+            1.7488942240727503e-07,
+            1.4287892504739704e-07,
+            1.262977068748563e-07,
+            1.3266377978481062e-07,
+            1.3315347080305511e-07,
+            1.3267250771841967e-07,
+            1.1464707003321985e-07,
+            9.934780228741813e-08,
+            1.146616679302848e-07
+          ],
+          [
+            1.5512493113315744e-07,
+            1.5512214930992881e-07,
+            1.6043577356379709e-07,
+            5.901478097249542e-08,
+            5.888784733870018e-08,
+            3.272941601338439e-08,
+            1.3893670497485462e-07,
+            1.420307687762782e-07,
+            1.1600942826842152e-07,
+            1.0256379037252571e-07,
+            1.0775801438478735e-07,
+            1.081350091356794e-07,
+            1.0776510497464461e-07,
+            9.309816506533652e-08,
+            8.068161767487667e-08,
+            9.31100234180106e-08
+          ],
+          [
+            2.2413759971113733e-07,
+            2.2413362455353952e-07,
+            2.315952504790347e-07,
+            1.7092103547439999e-07,
+            1.7104593653799394e-07,
+            1.3893670497485462e-07,
+            1.2882103133459725e-07,
+            1.0251574157041683e-07,
+            1.6749705394990278e-07,
+            1.481903729591962e-07,
+            1.5574834362216727e-07,
+            1.5617678726221584e-07,
+            1.557584768374271e-07,
+            1.3447639651145692e-07,
+            1.1660581316011956e-07,
+            1.344933423769768e-07
+          ],
+          [
+            2.2890818714215893e-07,
+            2.289041578676072e-07,
+            2.3665220417481192e-07,
+            1.747627632954227e-07,
+            1.7488942240727503e-07,
+            1.420307687762782e-07,
+            1.0251574157041683e-07,
+            1.3808416863886767e-07,
+            1.7127967247813126e-07,
+            1.5148662698380807e-07,
+            1.5911705290132817e-07,
+            1.5962275594772416e-07,
+            1.5912732553221532e-07,
+            1.3748430909958132e-07,
+            1.191907849925086e-07,
+            1.375014903441543e-07
+          ],
+          [
+            1.8698402387916062e-07,
+            1.8698066885649403e-07,
+            1.9346366003436524e-07,
+            1.4277344122545186e-07,
+            1.4287892504739704e-07,
+            1.1600942826842152e-07,
+            1.6749705394990278e-07,
+            1.7127967247813126e-07,
+            2.3875055808397586e-08,
+            6.176282140493918e-08,
+            1.2991374435490731e-07,
+            1.304100758234093e-07,
+            1.2992229700006142e-07,
+            1.1228146407381318e-07,
+            9.72916498026173e-08,
+            1.1229576905236837e-07
+          ],
+          [
+            1.6548413958336022e-07,
+            1.654811426687765e-07,
+            1.7114310240337595e-07,
+            1.262035254806489e-07,
+            1.262977068748563e-07,
+            1.0256379037252571e-07,
+            1.481903729591962e-07,
+            1.5148662698380807e-07,
+            6.176282140493918e-08,
+            -8.745403119615956e-09,
+            1.1492910895296297e-07,
+            1.1533019084625425e-07,
+            1.1493674747387616e-07,
+            9.925827237261302e-08,
+            8.601749878130261e-08,
+            9.92710464009544e-08
+          ],
+          [
+            1.738806216136194e-07,
+            1.7387752750324196e-07,
+            1.796830123632145e-07,
+            1.3256657061815461e-07,
+            1.3266377978481062e-07,
+            1.0775801438478735e-07,
+            1.5574834362216727e-07,
+            1.5911705290132817e-07,
+            1.2991374435490731e-07,
+            1.1492910895296297e-07,
+            6.265101525866587e-08,
+            6.038538594204336e-08,
+            6.032654937148121e-08,
+            1.0430009710579981e-07,
+            9.04327763652652e-08,
+            1.0431328565724292e-07
+          ],
+          [
+            1.7430370959834656e-07,
+            1.7430063332321616e-07,
+            1.8022061232086059e-07,
+            1.3305677376045723e-07,
+            1.3315347080305511e-07,
+            1.081350091356794e-07,
+            1.5617678726221584e-07,
+            1.5962275594772416e-07,
+            1.304100758234093e-07,
+            1.1533019084625425e-07,
+            6.038538594204336e-08,
+            6.354752994086712e-08,
+            6.036439603656594e-08,
+            1.046761984704005e-07,
+            9.07426752835788e-08,
+            1.0468931530284732e-07
+          ],
+          [
+            1.7389184296993157e-07,
+            1.738887488516254e-07,
+            1.7969446584831884e-07,
+            1.32575298309835e-07,
+            1.3267250771841967e-07,
+            1.0776510497464461e-07,
+            1.557584768374271e-07,
+            1.5912732553221532e-07,
+            1.2992229700006142e-07,
+            1.1493674747387616e-07,
+            6.032654937148121e-08,
+            6.036439603656594e-08,
+            6.250185691179697e-08,
+            1.0430699780836985e-07,
+            9.043881490431013e-08,
+            1.0432018639255199e-07
+          ],
+          [
+            1.501497586135388e-07,
+            1.5014705138399188e-07,
+            1.5531006005212298e-07,
+            1.1456197832127293e-07,
+            1.1464707003321985e-07,
+            9.309816506533652e-08,
+            1.3447639651145692e-07,
+            1.3748430909958132e-07,
+            1.1228146407381318e-07,
+            9.925827237261302e-08,
+            1.0430009710579981e-07,
+            1.046761984704005e-07,
+            1.0430699780836985e-07,
+            -2.8211127710926592e-08,
+            3.9023692449647996e-08,
+            6.563966830319261e-08
+          ],
+          [
+            1.3022801582799945e-07,
+            1.3022564656982458e-07,
+            1.3466744811095373e-07,
+            9.927335767588208e-08,
+            9.934780228741813e-08,
+            8.068161767487667e-08,
+            1.1660581316011956e-07,
+            1.191907849925086e-07,
+            9.72916498026173e-08,
+            8.601749878130261e-08,
+            9.04327763652652e-08,
+            9.07426752835788e-08,
+            9.043881490431013e-08,
+            3.9023692449647996e-08,
+            -3.7503678930776745e-08,
+            3.885680611712101e-08
+          ],
+          [
+            1.501685267244115e-07,
+            1.5016581948181892e-07,
+            1.5532921911705903e-07,
+            1.1457657582046784e-07,
+            1.146616679302848e-07,
+            9.31100234180106e-08,
+            1.344933423769768e-07,
+            1.375014903441543e-07,
+            1.1229576905236837e-07,
+            9.92710464009544e-08,
+            1.0431328565724292e-07,
+            1.0468931530284732e-07,
+            1.0432018639255199e-07,
+            6.563966830319261e-08,
+            3.885680611712101e-08,
+            -2.8186319367054615e-08
+          ]
+        ]
+      },
+      "A": {
+        "real": [
+          [
+            1.3196957553380765e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.3196979393918382e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.3133110064276207e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.1175114110665815e-07,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.1174427773622102e-07,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.1205926532484179e-07,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.079644554123459e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0772076089517564e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            8.79394259504762e-08,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            8.90820914408884e-08,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            9.686757099549145e-07,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            9.6875077336326e-07,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            9.686495628951996e-07,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            8.043145816419842e-08,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            8.006300448295307e-08,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            8.043146826873074e-08
+          ]
+        ]
+      },
+      "objective_contribution": 1.5427468960968484e-05
+    },
+    {
+      "shape": [
+        3,
+        1,
+        1,
+        1
+      ],
+      "specht_dim": 10,
+      "unitary_dim": 70,
+      "labels": [
+        {
+          "alpha": [
+            3,
+            1
+          ],
+          "u": 0,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            3,
+            1
+          ],
+          "u": 1,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            3,
+            1
+          ],
+          "u": 2,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            1,
+            1
+          ],
+          "u": 0,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            1,
+            1
+          ],
+          "u": 1,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            1,
+            1
+          ],
+          "u": 2,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            1,
+            1
+          ],
+          "u": 0,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            1,
+            1
+          ],
+          "u": 1,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            1,
+            1
+          ],
+          "u": 2,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "u": 0,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        }
+      ],
+      "G": {
+        "real": [
+          [
+            1.6417151396862884e-06,
+            4.212529233462805e-07,
+            4.212553010802684e-07,
+            1.0431574809171801e-06,
+            1.0431575169629857e-06,
+            9.983848206756484e-07,
+            5.515963194450536e-07,
+            5.515989324742953e-07,
+            5.126018636066054e-07,
+            5.796279059510153e-07
+          ],
+          [
+            4.212529233462805e-07,
+            1.510328233651661e-06,
+            3.969213805242955e-07,
+            9.894858048353775e-07,
+            9.894858399400012e-07,
+            9.466914580600884e-07,
+            5.205999208365061e-07,
+            5.206024599379182e-07,
+            4.838517116480046e-07,
+            5.487314481995166e-07
+          ],
+          [
+            4.212553010802684e-07,
+            3.969213805242955e-07,
+            1.5103282418252483e-06,
+            9.89486209065615e-07,
+            9.894862441701826e-07,
+            9.46691839077123e-07,
+            5.206001290445362e-07,
+            5.206026681460325e-07,
+            4.838519080358505e-07,
+            5.4873167496058e-07
+          ],
+          [
+            1.0431574809171801e-06,
+            9.894858048353775e-07,
+            9.89486209065615e-07,
+            2.500635823208297e-06,
+            6.484265904073672e-07,
+            6.194052082181788e-07,
+            6.596650688653192e-07,
+            6.596684269972492e-07,
+            6.141056513449651e-07,
+            7.147224099087648e-07
+          ],
+          [
+            1.0431575169629857e-06,
+            9.894858399400012e-07,
+            9.894862441701826e-07,
+            6.484265904073672e-07,
+            2.5006368830656996e-06,
+            6.194049669912859e-07,
+            6.596650927388436e-07,
+            6.59668450870762e-07,
+            6.14105673886218e-07,
+            7.147224362552598e-07
+          ],
+          [
+            9.983848206756484e-07,
+            9.466914580600884e-07,
+            9.46691839077123e-07,
+            6.194052082181788e-07,
+            6.194049669912859e-07,
+            2.349604910458791e-06,
+            6.309095606739636e-07,
+            6.309127238462999e-07,
+            5.871749556020586e-07,
+            6.830599023523673e-07
+          ],
+          [
+            5.515963194450536e-07,
+            5.205999208365061e-07,
+            5.206001290445362e-07,
+            6.596650688653192e-07,
+            6.596650927388436e-07,
+            6.309095606739636e-07,
+            4.5545649565545534e-07,
+            2.50189077211488e-07,
+            1.592223982682219e-07,
+            3.646520124463342e-07
+          ],
+          [
+            5.515989324742953e-07,
+            5.206024599379182e-07,
+            5.206026681460325e-07,
+            6.596684269972492e-07,
+            6.59668450870762e-07,
+            6.309127238462999e-07,
+            2.50189077211488e-07,
+            4.5545979270649913e-07,
+            1.5922173661482553e-07,
+            3.6465389299369475e-07
+          ],
+          [
+            5.126018636066054e-07,
+            4.838517116480046e-07,
+            4.838519080358505e-07,
+            6.141056513449651e-07,
+            6.14105673886218e-07,
+            5.871749556020586e-07,
+            1.592223982682219e-07,
+            1.5922173661482553e-07,
+            4.7138667926825143e-07,
+            3.392454069138999e-07
+          ],
+          [
+            5.796279059510153e-07,
+            5.487314481995166e-07,
+            5.4873167496058e-07,
+            7.147224099087648e-07,
+            7.147224362552598e-07,
+            6.830599023523673e-07,
+            3.646520124463342e-07,
+            3.6465389299369475e-07,
+            3.392454069138999e-07,
+            2.554627401509933e-07
+          ]
+        ]
+      },
+      "A": {
+        "real": [
+          [
+            1.5442107742652277e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.433599690115199e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.4335996310312188e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            6.231228828095305e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            6.231228911956162e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            6.3019004216424486e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.1916277907338392e-06,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.1916286569582311e-06,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.1654699650101639e-06,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            4.519177799966015e-06
+          ]
+        ]
+      },
+      "objective_contribution": 7.77207488381787e-06
+    },
+    {
+      "shape": [
+        2,
+        2,
+        2
+      ],
+      "specht_dim": 5,
+      "unitary_dim": 50,
+      "labels": [
+        {
+          "alpha": [
+            2,
+            2
+          ],
+          "u": 0,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            2
+          ],
+          "u": 1,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            1,
+            1
+          ],
+          "u": 0,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            1,
+            1
+          ],
+          "u": 1,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            1,
+            1
+          ],
+          "u": 2,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        }
+      ],
+      "G": {
+        "real": [
+          [
+            6.813536869969977e-06,
+            1.95217493541864e-06,
+            1.417344698874823e-06,
+            1.4173447570902929e-06,
+            1.5907989708899832e-06
+          ],
+          [
+            1.95217493541864e-06,
+            5.5553465010100085e-06,
+            1.2196088127145986e-06,
+            1.2196088627765605e-06,
+            1.3688626013814097e-06
+          ],
+          [
+            1.417344698874823e-06,
+            1.2196088127145986e-06,
+            8.642427725797998e-07,
+            2.2436101587771204e-07,
+            2.5179008114885856e-07
+          ],
+          [
+            1.4173447570902929e-06,
+            1.2196088627765605e-06,
+            2.2436101587771204e-07,
+            8.642432237213645e-07,
+            2.5179036695124194e-07
+          ],
+          [
+            1.5907989708899832e-06,
+            1.3688626013814097e-06,
+            2.5179008114885856e-07,
+            2.5179036695124194e-07,
+            1.0292710848077454e-06
+          ]
+        ]
+      },
+      "A": {
+        "real": [
+          [
+            9.820491371208729e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            8.456094271725434e-06,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.6444394956148935e-06,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.6444395214608935e-06,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.902670953601266e-06
+          ]
+        ]
+      },
+      "objective_contribution": 2.956320852666971e-06
+    },
+    {
+      "shape": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "specht_dim": 9,
+      "unitary_dim": 45,
+      "labels": [
+        {
+          "alpha": [
+            2,
+            2
+          ],
+          "u": 0,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            2
+          ],
+          "u": 1,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            1,
+            1
+          ],
+          "u": 0,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            1,
+            1
+          ],
+          "u": 1,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            1,
+            1
+          ],
+          "u": 2,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            1,
+            1
+          ],
+          "u": 0,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            1,
+            1
+          ],
+          "u": 1,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            1,
+            1
+          ],
+          "u": 2,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "u": 0,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        }
+      ],
+      "G": {
+        "real": [
+          [
+            2.4015264560423445e-06,
+            7.407976538971882e-07,
+            2.510706110537526e-06,
+            2.510706116458918e-06,
+            2.4117361706771057e-06,
+            1.1692716661951544e-06,
+            1.169271646358446e-06,
+            1.120225582726569e-06,
+            7.009404315227285e-07
+          ],
+          [
+            7.407976538971882e-07,
+            1.9918630371901894e-06,
+            2.205870832945786e-06,
+            2.2058708381512985e-06,
+            2.118844464604543e-06,
+            1.0271436134634835e-06,
+            1.0271435960269012e-06,
+            9.839900562084084e-07,
+            6.156702629982584e-07
+          ],
+          [
+            2.510706110537526e-06,
+            2.205870832945786e-06,
+            7.591234705712411e-06,
+            1.8984107977953565e-06,
+            1.8224853116541871e-06,
+            1.7403177887420922e-06,
+            1.7403177589752764e-06,
+            1.667916156204506e-06,
+            1.0433473430155944e-06
+          ],
+          [
+            2.510706116458918e-06,
+            2.2058708381512985e-06,
+            1.8984107977953565e-06,
+            7.591234705810841e-06,
+            1.8224852623987482e-06,
+            1.7403177928404914e-06,
+            1.7403177630737315e-06,
+            1.6679161601492107e-06,
+            1.0433473455134755e-06
+          ],
+          [
+            2.4117361706771057e-06,
+            2.118844464604543e-06,
+            1.8224853116541871e-06,
+            1.8224852623987482e-06,
+            7.204524335148453e-06,
+            1.671768773649793e-06,
+            1.6717687449584815e-06,
+            1.6020788424639155e-06,
+            1.0019842299161739e-06
+          ],
+          [
+            1.1692716661951544e-06,
+            1.0271436134634835e-06,
+            1.7403177887420922e-06,
+            1.7403177928404914e-06,
+            1.671768773649793e-06,
+            1.3236576924229386e-06,
+            5.948452128631988e-07,
+            3.8766539349767166e-07,
+            4.84901108166482e-07
+          ],
+          [
+            1.169271646358446e-06,
+            1.0271435960269012e-06,
+            1.7403177589752764e-06,
+            1.7403177630737315e-06,
+            1.6717687449584815e-06,
+            5.948452128631988e-07,
+            1.3236576572293123e-06,
+            3.87665337779356e-07,
+            4.849010998081786e-07
+          ],
+          [
+            1.120225582726569e-06,
+            9.839900562084084e-07,
+            1.667916156204506e-06,
+            1.6679161601492107e-06,
+            1.6020788424639155e-06,
+            3.8766539349767166e-07,
+            3.87665337779356e-07,
+            1.424130461095418e-06,
+            4.6430929039402525e-07
+          ],
+          [
+            7.009404315227285e-07,
+            6.156702629982584e-07,
+            1.0433473430155944e-06,
+            1.0433473455134755e-06,
+            1.0019842299161739e-06,
+            4.84901108166482e-07,
+            4.849010998081786e-07,
+            4.6430929039402525e-07,
+            1.4272627169585608e-07
+          ]
+        ]
+      },
+      "A": {
+        "real": [
+          [
+            2.8867508983411925e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            2.486785005138541e-06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.1978217714300277e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.1978217667255035e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.2086124750595653e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2.303336097654308e-06,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2.3033360769653025e-06,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2.2310094009896184e-06,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.8215255386980777e-06
+          ]
+        ]
+      },
+      "objective_contribution": 9.316012927364081e-06
+    },
+    {
+      "shape": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "specht_dim": 5,
+      "unitary_dim": 5,
+      "labels": [
+        {
+          "alpha": [
+            2,
+            1,
+            1
+          ],
+          "u": 0,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            1,
+            1
+          ],
+          "u": 1,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            2,
+            1,
+            1
+          ],
+          "u": 2,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "u": 0,
+          "beta": [
+            2
+          ],
+          "a": 0,
+          "r": 0
+        },
+        {
+          "alpha": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "u": 0,
+          "beta": [
+            1,
+            1
+          ],
+          "a": 0,
+          "r": 0
+        }
+      ],
+      "G": {
+        "real": [
+          [
+            3.0342138809657664,
+            1.8670154802133878,
+            1.8670154802133974,
+            2.9151131986692147,
+            0.7590800872091149
+          ],
+          [
+            1.8670154802133878,
+            1.515289119596337,
+            1.318217434026671,
+            2.023355404969131,
+            0.5263251246563222
+          ],
+          [
+            1.8670154802133974,
+            1.318217434026671,
+            1.5152891195963982,
+            2.023355404969161,
+            0.5263251246563322
+          ],
+          [
+            2.9151131986692147,
+            2.023355404969131,
+            2.023355404969161,
+            2.9975733203078314,
+            0.7800538886703449
+          ],
+          [
+            0.7590800872091149,
+            0.5263251246563222,
+            0.5263251246563322,
+            0.7800538886703449,
+            0.20301360895645104
+          ]
+        ]
+      },
+      "A": {
+        "real": [
+          [
+            0.7517074568059576,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.5224423925393739,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.5224423925393448,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            2.997577291451561,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2030146432723039
+          ]
+        ]
+      },
+      "objective_contribution": 0.3078167384474315
+    }
+  ],
+  "variables": {
+    "G": [
+      {
+        "key": [
+          6
+        ],
+        "matrix": {
+          "real": [
+            [
+              3.629921360894312e-07
+            ]
+          ]
+        }
+      },
+      {
+        "key": [
+          5,
+          1
+        ],
+        "matrix": {
+          "real": [
+            [
+              8.683292979278856e-08,
+              1.4263218417863944e-07,
+              1.3240460800065458e-07,
+              1.324046955706393e-07,
+              1.4145849005034465e-07
+            ],
+            [
+              1.4263218417863944e-07,
+              -2.7802661911159094e-09,
+              1.0101127767880563e-07,
+              1.0101134447203387e-07,
+              1.0782576734247905e-07
+            ],
+            [
+              1.3240460800065458e-07,
+              1.0101127767880563e-07,
+              7.674610095065506e-08,
+              4.6850960730953336e-08,
+              5.0043825336223444e-08
+            ],
+            [
+              1.324046955706393e-07,
+              1.0101134447203387e-07,
+              4.6850960730953336e-08,
+              7.673031693151262e-08,
+              5.005589516177146e-08
+            ],
+            [
+              1.4145849005034465e-07,
+              1.0782576734247905e-07,
+              5.0043825336223444e-08,
+              5.005589516177146e-08,
+              9.556984944659848e-08
+            ]
+          ]
+        }
+      },
+      {
+        "key": [
+          4,
+          2
+        ],
+        "matrix": {
+          "real": [
+            [
+              1.0878207182620489e-07,
+              1.6552166347593782e-07,
+              1.655083948991161e-07,
+              1.7100889790591141e-07,
+              1.4955629704137765e-07,
+              1.4998465140489944e-07,
+              1.2182345142970539e-07,
+              1.711431072464736e-07,
+              1.7584611976460614e-07
+            ],
+            [
+              1.6552166347593782e-07,
+              7.766217683809484e-08,
+              5.5701972699316445e-08,
+              5.761552037066527e-08,
+              1.006652916273976e-07,
+              1.0095598049172162e-07,
+              8.199985603230675e-08,
+              1.1521389869303752e-07,
+              1.1838614712000013e-07
+            ],
+            [
+              1.655083948991161e-07,
+              5.5701972699316445e-08,
+              7.765570836735618e-08,
+              5.756423059478234e-08,
+              1.0065708022268507e-07,
+              1.0094776816262018e-07,
+              8.199312381348338e-08,
+              1.1520456253362207e-07,
+              1.1837654097629331e-07
+            ],
+            [
+              1.7100889790591141e-07,
+              5.761552037066527e-08,
+              5.756423059478234e-08,
+              8.771882212875868e-08,
+              1.0411742834610985e-07,
+              1.0441466332539752e-07,
+              8.47745198695098e-08,
+              1.1910156090518668e-07,
+              1.223552874442936e-07
+            ],
+            [
+              1.4955629704137765e-07,
+              1.006652916273976e-07,
+              1.0065708022268507e-07,
+              1.0411742834610985e-07,
+              3.974558830469913e-09,
+              6.598620300871293e-08,
+              3.6962933562477615e-08,
+              1.0413084399010553e-07,
+              1.0696936191279718e-07
+            ],
+            [
+              1.4998465140489944e-07,
+              1.0095598049172162e-07,
+              1.0094776816262018e-07,
+              1.0441466332539752e-07,
+              6.598620300871293e-08,
+              4.221576319956457e-09,
+              3.7313818797364173e-08,
+              1.0443225843137805e-07,
+              1.0727947115445131e-07
+            ],
+            [
+              1.2182345142970539e-07,
+              8.199985603230675e-08,
+              8.199312381348338e-08,
+              8.47745198695098e-08,
+              3.6962933562477615e-08,
+              3.7313818797364173e-08,
+              -1.8812289994322067e-08,
+              8.478775055350163e-08,
+              8.710972950415639e-08
+            ],
+            [
+              1.711431072464736e-07,
+              1.1521389869303752e-07,
+              1.1520456253362207e-07,
+              1.1910156090518668e-07,
+              1.0413084399010553e-07,
+              1.0443225843137805e-07,
+              8.478775055350163e-08,
+              3.376795215594221e-08,
+              6.11287994474241e-08
+            ],
+            [
+              1.7584611976460614e-07,
+              1.1838614712000013e-07,
+              1.1837654097629331e-07,
+              1.223552874442936e-07,
+              1.0696936191279718e-07,
+              1.0727947115445131e-07,
+              8.710972950415639e-08,
+              6.11287994474241e-08,
+              4.1068538441414446e-08
+            ]
+          ]
+        }
+      },
+      {
+        "key": [
+          4,
+          1,
+          1
+        ],
+        "matrix": {
+          "real": [
+            [
+              3.942898513899269e-08,
+              1.9528923733528855e-07,
+              1.9528917030813415e-07,
+              1.9806749897824502e-07,
+              1.5337392957791844e-07,
+              1.5358755868450487e-07,
+              1.2475057702407546e-07,
+              1.4393188353994234e-07,
+              1.4393338876772464e-07,
+              1.4772744978494014e-07
+            ],
+            [
+              1.9528923733528855e-07,
+              2.552174205202122e-07,
+              1.0075051691091169e-07,
+              1.020082939952334e-07,
+              1.5769940648133159e-07,
+              1.579180552021925e-07,
+              1.2840648574650028e-07,
+              1.4831867634837447e-07,
+              1.483202180026197e-07,
+              1.5228097342056183e-07
+            ],
+            [
+              1.9528917030813415e-07,
+              1.0075051691091169e-07,
+              2.552363029270006e-07,
+              1.0200676618607574e-07,
+              1.576993520687842e-07,
+              1.579180007866741e-07,
+              1.284064409909613e-07,
+              1.4831862540716809e-07,
+              1.4832016706138817e-07,
+              1.5228092105792553e-07
+            ],
+            [
+              1.9806749897824502e-07,
+              1.020082939952334e-07,
+              1.0200676618607574e-07,
+              2.6203660350101887e-07,
+              1.5992680913361137e-07,
+              1.6014585482980444e-07,
+              1.3016938112968335e-07,
+              1.5025636148663348e-07,
+              1.5025790551231832e-07,
+              1.542449843847064e-07
+            ],
+            [
+              1.5337392957791844e-07,
+              1.5769940648133159e-07,
+              1.576993520687842e-07,
+              1.5992680913361137e-07,
+              5.2072038477430865e-08,
+              8.957135154985319e-08,
+              5.01179218012039e-08,
+              1.1619883758592339e-07,
+              1.1620005938620349e-07,
+              1.1926639518308628e-07
+            ],
+            [
+              1.5358755868450487e-07,
+              1.579180552021925e-07,
+              1.579180007866741e-07,
+              1.6014585482980444e-07,
+              8.957135154985319e-08,
+              5.210936443401182e-08,
+              5.040409212566296e-08,
+              1.1636103128244799e-07,
+              1.1636225314854382e-07,
+              1.194330972658783e-07
+            ],
+            [
+              1.2475057702407546e-07,
+              1.2840648574650028e-07,
+              1.284064409909613e-07,
+              1.3016938112968335e-07,
+              5.01179218012039e-08,
+              5.040409212566296e-08,
+              2.1269213622953156e-08,
+              9.456879300059502e-08,
+              9.456979774219331e-08,
+              9.707395904352686e-08
+            ],
+            [
+              1.4393188353994234e-07,
+              1.4831867634837447e-07,
+              1.4831862540716809e-07,
+              1.5025636148663348e-07,
+              1.1619883758592339e-07,
+              1.1636103128244799e-07,
+              9.456879300059502e-08,
+              6.16230880390225e-08,
+              5.4605283274929874e-08,
+              5.6025662029317544e-08
+            ],
+            [
+              1.4393338876772464e-07,
+              1.483202180026197e-07,
+              1.4832016706138817e-07,
+              1.5025790551231832e-07,
+              1.1620005938620349e-07,
+              1.1636225314854382e-07,
+              9.456979774219331e-08,
+              5.4605283274929874e-08,
+              6.162337093301217e-08,
+              5.598402159951006e-08
+            ],
+            [
+              1.4772744978494014e-07,
+              1.5228097342056183e-07,
+              1.5228092105792553e-07,
+              1.542449843847064e-07,
+              1.1926639518308628e-07,
+              1.194330972658783e-07,
+              9.707395904352686e-08,
+              5.6025662029317544e-08,
+              5.598402159951006e-08,
+              6.965725925385182e-08
+            ]
+          ]
+        }
+      },
+      {
+        "key": [
+          3,
+          3
+        ],
+        "matrix": {
+          "real": [
+            [
+              7.339160205987786e-07,
+              1.8922164258297656e-07,
+              1.892648974442207e-07,
+              2.1551391589916583e-07,
+              2.202687346701767e-07
+            ],
+            [
+              1.8922164258297656e-07,
+              6.159432862573417e-07,
+              1.6907381972284873e-07,
+              1.927656297772062e-07,
+              1.9702054395997633e-07
+            ],
+            [
+              1.892648974442207e-07,
+              1.6907381972284873e-07,
+              6.159314311979547e-07,
+              1.9276254194854576e-07,
+              1.9701738956380827e-07
+            ],
+            [
+              2.1551391589916583e-07,
+              1.927656297772062e-07,
+              1.9276254194854576e-07,
+              4.196545990972142e-08,
+              5.65375103299877e-08
+            ],
+            [
+              2.202687346701767e-07,
+              1.9702054395997633e-07,
+              1.9701738956380827e-07,
+              5.65375103299877e-08,
+              4.821021231735721e-08
+            ]
+          ]
+        }
+      },
+      {
+        "key": [
+          3,
+          2,
+          1
+        ],
+        "matrix": {
+          "real": [
+            [
+              3.3245240767624753e-07,
+              1.25016248775039e-07,
+              1.2909556805025812e-07,
+              1.9081698019880532e-07,
+              1.9095529405114193e-07,
+              1.5512493113315744e-07,
+              2.2413759971113733e-07,
+              2.2890818714215893e-07,
+              1.8698402387916062e-07,
+              1.6548413958336022e-07,
+              1.738806216136194e-07,
+              1.7430370959834656e-07,
+              1.7389184296993157e-07,
+              1.501497586135388e-07,
+              1.3022801582799945e-07,
+              1.501685267244115e-07
+            ],
+            [
+              1.25016248775039e-07,
+              3.324541629316026e-07,
+              1.2909500602582815e-07,
+              1.90813556344451e-07,
+              1.909518701004349e-07,
+              1.5512214930992881e-07,
+              2.2413362455353952e-07,
+              2.289041578676072e-07,
+              1.8698066885649403e-07,
+              1.654811426687765e-07,
+              1.7387752750324196e-07,
+              1.7430063332321616e-07,
+              1.738887488516254e-07,
+              1.5014705138399188e-07,
+              1.3022564656982458e-07,
+              1.5016581948181892e-07
+            ],
+            [
+              1.2909556805025812e-07,
+              1.2909500602582815e-07,
+              3.5434979172029705e-07,
+              1.9740480871360406e-07,
+              1.9754604293756323e-07,
+              1.6043577356379709e-07,
+              2.315952504790347e-07,
+              2.3665220417481192e-07,
+              1.9346366003436524e-07,
+              1.7114310240337595e-07,
+              1.796830123632145e-07,
+              1.8022061232086059e-07,
+              1.7969446584831884e-07,
+              1.5531006005212298e-07,
+              1.3466744811095373e-07,
+              1.5532921911705903e-07
+            ],
+            [
+              1.9081698019880532e-07,
+              1.90813556344451e-07,
+              1.9740480871360406e-07,
+              6.668294081688347e-08,
+              1.0641695934381195e-07,
+              5.901478097249542e-08,
+              1.7092103547439999e-07,
+              1.747627632954227e-07,
+              1.4277344122545186e-07,
+              1.262035254806489e-07,
+              1.3256657061815461e-07,
+              1.3305677376045723e-07,
+              1.32575298309835e-07,
+              1.1456197832127293e-07,
+              9.927335767588208e-08,
+              1.1457657582046784e-07
+            ],
+            [
+              1.9095529405114193e-07,
+              1.909518701004349e-07,
+              1.9754604293756323e-07,
+              1.0641695934381195e-07,
+              6.675897045789595e-08,
+              5.888784733870018e-08,
+              1.7104593653799394e-07,
+              1.7488942240727503e-07,
+              1.4287892504739704e-07,
+              1.262977068748563e-07,
+              1.3266377978481062e-07,
+              1.3315347080305511e-07,
+              1.3267250771841967e-07,
+              1.1464707003321985e-07,
+              9.934780228741813e-08,
+              1.146616679302848e-07
+            ],
+            [
+              1.5512493113315744e-07,
+              1.5512214930992881e-07,
+              1.6043577356379709e-07,
+              5.901478097249542e-08,
+              5.888784733870018e-08,
+              3.272941601338439e-08,
+              1.3893670497485462e-07,
+              1.420307687762782e-07,
+              1.1600942826842152e-07,
+              1.0256379037252571e-07,
+              1.0775801438478735e-07,
+              1.081350091356794e-07,
+              1.0776510497464461e-07,
+              9.309816506533652e-08,
+              8.068161767487667e-08,
+              9.31100234180106e-08
+            ],
+            [
+              2.2413759971113733e-07,
+              2.2413362455353952e-07,
+              2.315952504790347e-07,
+              1.7092103547439999e-07,
+              1.7104593653799394e-07,
+              1.3893670497485462e-07,
+              1.2882103133459725e-07,
+              1.0251574157041683e-07,
+              1.6749705394990278e-07,
+              1.481903729591962e-07,
+              1.5574834362216727e-07,
+              1.5617678726221584e-07,
+              1.557584768374271e-07,
+              1.3447639651145692e-07,
+              1.1660581316011956e-07,
+              1.344933423769768e-07
+            ],
+            [
+              2.2890818714215893e-07,
+              2.289041578676072e-07,
+              2.3665220417481192e-07,
+              1.747627632954227e-07,
+              1.7488942240727503e-07,
+              1.420307687762782e-07,
+              1.0251574157041683e-07,
+              1.3808416863886767e-07,
+              1.7127967247813126e-07,
+              1.5148662698380807e-07,
+              1.5911705290132817e-07,
+              1.5962275594772416e-07,
+              1.5912732553221532e-07,
+              1.3748430909958132e-07,
+              1.191907849925086e-07,
+              1.375014903441543e-07
+            ],
+            [
+              1.8698402387916062e-07,
+              1.8698066885649403e-07,
+              1.9346366003436524e-07,
+              1.4277344122545186e-07,
+              1.4287892504739704e-07,
+              1.1600942826842152e-07,
+              1.6749705394990278e-07,
+              1.7127967247813126e-07,
+              2.3875055808397586e-08,
+              6.176282140493918e-08,
+              1.2991374435490731e-07,
+              1.304100758234093e-07,
+              1.2992229700006142e-07,
+              1.1228146407381318e-07,
+              9.72916498026173e-08,
+              1.1229576905236837e-07
+            ],
+            [
+              1.6548413958336022e-07,
+              1.654811426687765e-07,
+              1.7114310240337595e-07,
+              1.262035254806489e-07,
+              1.262977068748563e-07,
+              1.0256379037252571e-07,
+              1.481903729591962e-07,
+              1.5148662698380807e-07,
+              6.176282140493918e-08,
+              -8.745403119615956e-09,
+              1.1492910895296297e-07,
+              1.1533019084625425e-07,
+              1.1493674747387616e-07,
+              9.925827237261302e-08,
+              8.601749878130261e-08,
+              9.92710464009544e-08
+            ],
+            [
+              1.738806216136194e-07,
+              1.7387752750324196e-07,
+              1.796830123632145e-07,
+              1.3256657061815461e-07,
+              1.3266377978481062e-07,
+              1.0775801438478735e-07,
+              1.5574834362216727e-07,
+              1.5911705290132817e-07,
+              1.2991374435490731e-07,
+              1.1492910895296297e-07,
+              6.265101525866587e-08,
+              6.038538594204336e-08,
+              6.032654937148121e-08,
+              1.0430009710579981e-07,
+              9.04327763652652e-08,
+              1.0431328565724292e-07
+            ],
+            [
+              1.7430370959834656e-07,
+              1.7430063332321616e-07,
+              1.8022061232086059e-07,
+              1.3305677376045723e-07,
+              1.3315347080305511e-07,
+              1.081350091356794e-07,
+              1.5617678726221584e-07,
+              1.5962275594772416e-07,
+              1.304100758234093e-07,
+              1.1533019084625425e-07,
+              6.038538594204336e-08,
+              6.354752994086712e-08,
+              6.036439603656594e-08,
+              1.046761984704005e-07,
+              9.07426752835788e-08,
+              1.0468931530284732e-07
+            ],
+            [
+              1.7389184296993157e-07,
+              1.738887488516254e-07,
+              1.7969446584831884e-07,
+              1.32575298309835e-07,
+              1.3267250771841967e-07,
+              1.0776510497464461e-07,
+              1.557584768374271e-07,
+              1.5912732553221532e-07,
+              1.2992229700006142e-07,
+              1.1493674747387616e-07,
+              6.032654937148121e-08,
+              6.036439603656594e-08,
+              6.250185691179697e-08,
+              1.0430699780836985e-07,
+              9.043881490431013e-08,
+              1.0432018639255199e-07
+            ],
+            [
+              1.501497586135388e-07,
+              1.5014705138399188e-07,
+              1.5531006005212298e-07,
+              1.1456197832127293e-07,
+              1.1464707003321985e-07,
+              9.309816506533652e-08,
+              1.3447639651145692e-07,
+              1.3748430909958132e-07,
+              1.1228146407381318e-07,
+              9.925827237261302e-08,
+              1.0430009710579981e-07,
+              1.046761984704005e-07,
+              1.0430699780836985e-07,
+              -2.8211127710926592e-08,
+              3.9023692449647996e-08,
+              6.563966830319261e-08
+            ],
+            [
+              1.3022801582799945e-07,
+              1.3022564656982458e-07,
+              1.3466744811095373e-07,
+              9.927335767588208e-08,
+              9.934780228741813e-08,
+              8.068161767487667e-08,
+              1.1660581316011956e-07,
+              1.191907849925086e-07,
+              9.72916498026173e-08,
+              8.601749878130261e-08,
+              9.04327763652652e-08,
+              9.07426752835788e-08,
+              9.043881490431013e-08,
+              3.9023692449647996e-08,
+              -3.7503678930776745e-08,
+              3.885680611712101e-08
+            ],
+            [
+              1.501685267244115e-07,
+              1.5016581948181892e-07,
+              1.5532921911705903e-07,
+              1.1457657582046784e-07,
+              1.146616679302848e-07,
+              9.31100234180106e-08,
+              1.344933423769768e-07,
+              1.375014903441543e-07,
+              1.1229576905236837e-07,
+              9.92710464009544e-08,
+              1.0431328565724292e-07,
+              1.0468931530284732e-07,
+              1.0432018639255199e-07,
+              6.563966830319261e-08,
+              3.885680611712101e-08,
+              -2.8186319367054615e-08
+            ]
+          ]
+        }
+      },
+      {
+        "key": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "matrix": {
+          "real": [
+            [
+              1.6417151396862884e-06,
+              4.212529233462805e-07,
+              4.212553010802684e-07,
+              1.0431574809171801e-06,
+              1.0431575169629857e-06,
+              9.983848206756484e-07,
+              5.515963194450536e-07,
+              5.515989324742953e-07,
+              5.126018636066054e-07,
+              5.796279059510153e-07
+            ],
+            [
+              4.212529233462805e-07,
+              1.510328233651661e-06,
+              3.969213805242955e-07,
+              9.894858048353775e-07,
+              9.894858399400012e-07,
+              9.466914580600884e-07,
+              5.205999208365061e-07,
+              5.206024599379182e-07,
+              4.838517116480046e-07,
+              5.487314481995166e-07
+            ],
+            [
+              4.212553010802684e-07,
+              3.969213805242955e-07,
+              1.5103282418252483e-06,
+              9.89486209065615e-07,
+              9.894862441701826e-07,
+              9.46691839077123e-07,
+              5.206001290445362e-07,
+              5.206026681460325e-07,
+              4.838519080358505e-07,
+              5.4873167496058e-07
+            ],
+            [
+              1.0431574809171801e-06,
+              9.894858048353775e-07,
+              9.89486209065615e-07,
+              2.500635823208297e-06,
+              6.484265904073672e-07,
+              6.194052082181788e-07,
+              6.596650688653192e-07,
+              6.596684269972492e-07,
+              6.141056513449651e-07,
+              7.147224099087648e-07
+            ],
+            [
+              1.0431575169629857e-06,
+              9.894858399400012e-07,
+              9.894862441701826e-07,
+              6.484265904073672e-07,
+              2.5006368830656996e-06,
+              6.194049669912859e-07,
+              6.596650927388436e-07,
+              6.59668450870762e-07,
+              6.14105673886218e-07,
+              7.147224362552598e-07
+            ],
+            [
+              9.983848206756484e-07,
+              9.466914580600884e-07,
+              9.46691839077123e-07,
+              6.194052082181788e-07,
+              6.194049669912859e-07,
+              2.349604910458791e-06,
+              6.309095606739636e-07,
+              6.309127238462999e-07,
+              5.871749556020586e-07,
+              6.830599023523673e-07
+            ],
+            [
+              5.515963194450536e-07,
+              5.205999208365061e-07,
+              5.206001290445362e-07,
+              6.596650688653192e-07,
+              6.596650927388436e-07,
+              6.309095606739636e-07,
+              4.5545649565545534e-07,
+              2.50189077211488e-07,
+              1.592223982682219e-07,
+              3.646520124463342e-07
+            ],
+            [
+              5.515989324742953e-07,
+              5.206024599379182e-07,
+              5.206026681460325e-07,
+              6.596684269972492e-07,
+              6.59668450870762e-07,
+              6.309127238462999e-07,
+              2.50189077211488e-07,
+              4.5545979270649913e-07,
+              1.5922173661482553e-07,
+              3.6465389299369475e-07
+            ],
+            [
+              5.126018636066054e-07,
+              4.838517116480046e-07,
+              4.838519080358505e-07,
+              6.141056513449651e-07,
+              6.14105673886218e-07,
+              5.871749556020586e-07,
+              1.592223982682219e-07,
+              1.5922173661482553e-07,
+              4.7138667926825143e-07,
+              3.392454069138999e-07
+            ],
+            [
+              5.796279059510153e-07,
+              5.487314481995166e-07,
+              5.4873167496058e-07,
+              7.147224099087648e-07,
+              7.147224362552598e-07,
+              6.830599023523673e-07,
+              3.646520124463342e-07,
+              3.6465389299369475e-07,
+              3.392454069138999e-07,
+              2.554627401509933e-07
+            ]
+          ]
+        }
+      },
+      {
+        "key": [
+          2,
+          2,
+          2
+        ],
+        "matrix": {
+          "real": [
+            [
+              6.813536869969977e-06,
+              1.95217493541864e-06,
+              1.417344698874823e-06,
+              1.4173447570902929e-06,
+              1.5907989708899832e-06
+            ],
+            [
+              1.95217493541864e-06,
+              5.5553465010100085e-06,
+              1.2196088127145986e-06,
+              1.2196088627765605e-06,
+              1.3688626013814097e-06
+            ],
+            [
+              1.417344698874823e-06,
+              1.2196088127145986e-06,
+              8.642427725797998e-07,
+              2.2436101587771204e-07,
+              2.5179008114885856e-07
+            ],
+            [
+              1.4173447570902929e-06,
+              1.2196088627765605e-06,
+              2.2436101587771204e-07,
+              8.642432237213645e-07,
+              2.5179036695124194e-07
+            ],
+            [
+              1.5907989708899832e-06,
+              1.3688626013814097e-06,
+              2.5179008114885856e-07,
+              2.5179036695124194e-07,
+              1.0292710848077454e-06
+            ]
+          ]
+        }
+      },
+      {
+        "key": [
+          2,
+          2,
+          1,
+          1
+        ],
+        "matrix": {
+          "real": [
+            [
+              2.4015264560423445e-06,
+              7.407976538971882e-07,
+              2.510706110537526e-06,
+              2.510706116458918e-06,
+              2.4117361706771057e-06,
+              1.1692716661951544e-06,
+              1.169271646358446e-06,
+              1.120225582726569e-06,
+              7.009404315227285e-07
+            ],
+            [
+              7.407976538971882e-07,
+              1.9918630371901894e-06,
+              2.205870832945786e-06,
+              2.2058708381512985e-06,
+              2.118844464604543e-06,
+              1.0271436134634835e-06,
+              1.0271435960269012e-06,
+              9.839900562084084e-07,
+              6.156702629982584e-07
+            ],
+            [
+              2.510706110537526e-06,
+              2.205870832945786e-06,
+              7.591234705712411e-06,
+              1.8984107977953565e-06,
+              1.8224853116541871e-06,
+              1.7403177887420922e-06,
+              1.7403177589752764e-06,
+              1.667916156204506e-06,
+              1.0433473430155944e-06
+            ],
+            [
+              2.510706116458918e-06,
+              2.2058708381512985e-06,
+              1.8984107977953565e-06,
+              7.591234705810841e-06,
+              1.8224852623987482e-06,
+              1.7403177928404914e-06,
+              1.7403177630737315e-06,
+              1.6679161601492107e-06,
+              1.0433473455134755e-06
+            ],
+            [
+              2.4117361706771057e-06,
+              2.118844464604543e-06,
+              1.8224853116541871e-06,
+              1.8224852623987482e-06,
+              7.204524335148453e-06,
+              1.671768773649793e-06,
+              1.6717687449584815e-06,
+              1.6020788424639155e-06,
+              1.0019842299161739e-06
+            ],
+            [
+              1.1692716661951544e-06,
+              1.0271436134634835e-06,
+              1.7403177887420922e-06,
+              1.7403177928404914e-06,
+              1.671768773649793e-06,
+              1.3236576924229386e-06,
+              5.948452128631988e-07,
+              3.8766539349767166e-07,
+              4.84901108166482e-07
+            ],
+            [
+              1.169271646358446e-06,
+              1.0271435960269012e-06,
+              1.7403177589752764e-06,
+              1.7403177630737315e-06,
+              1.6717687449584815e-06,
+              5.948452128631988e-07,
+              1.3236576572293123e-06,
+              3.87665337779356e-07,
+              4.849010998081786e-07
+            ],
+            [
+              1.120225582726569e-06,
+              9.839900562084084e-07,
+              1.667916156204506e-06,
+              1.6679161601492107e-06,
+              1.6020788424639155e-06,
+              3.8766539349767166e-07,
+              3.87665337779356e-07,
+              1.424130461095418e-06,
+              4.6430929039402525e-07
+            ],
+            [
+              7.009404315227285e-07,
+              6.156702629982584e-07,
+              1.0433473430155944e-06,
+              1.0433473455134755e-06,
+              1.0019842299161739e-06,
+              4.84901108166482e-07,
+              4.849010998081786e-07,
+              4.6430929039402525e-07,
+              1.4272627169585608e-07
+            ]
+          ]
+        }
+      },
+      {
+        "key": [
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "matrix": {
+          "real": [
+            [
+              3.0342138809657664,
+              1.8670154802133878,
+              1.8670154802133974,
+              2.9151131986692147,
+              0.7590800872091149
+            ],
+            [
+              1.8670154802133878,
+              1.515289119596337,
+              1.318217434026671,
+              2.023355404969131,
+              0.5263251246563222
+            ],
+            [
+              1.8670154802133974,
+              1.318217434026671,
+              1.5152891195963982,
+              2.023355404969161,
+              0.5263251246563322
+            ],
+            [
+              2.9151131986692147,
+              2.023355404969131,
+              2.023355404969161,
+              2.9975733203078314,
+              0.7800538886703449
+            ],
+            [
+              0.7590800872091149,
+              0.5263251246563222,
+              0.5263251246563322,
+              0.7800538886703449,
+              0.20301360895645104
+            ]
+          ]
+        }
+      }
+    ],
+    "A": [
+      {
+        "key": [
+          6
+        ],
+        "matrix": {
+          "real": [
+            [
+              1.3674003284867589e-06
+            ]
+          ]
+        }
+      },
+      {
+        "key": [
+          5,
+          1
+        ],
+        "matrix": {
+          "real": [
+            [
+              6.723819394019259e-07,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              6.69441519757503e-08,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              5.512610184273456e-07,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              5.512611230874309e-07,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              6.57222428952988e-07
+            ]
+          ]
+        }
+      },
+      {
+        "key": [
+          4,
+          2
+        ],
+        "matrix": {
+          "real": [
+            [
+              7.123551898036487e-07,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              5.94720301190866e-07,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              5.947266533318046e-07,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              5.92916469849644e-07,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              4.5165695999035955e-08,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              4.516667538061852e-08,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              4.537365995038475e-08,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              5.154724270327222e-07,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              5.840505661680637e-07
+            ]
+          ]
+        }
+      },
+      {
+        "key": [
+          4,
+          1,
+          1
+        ],
+        "matrix": {
+          "real": [
+            [
+              1.270753969091409e-07,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0765290075866811e-06,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0765246370314161e-06,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0752389084768978e-06,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.1446722928275553e-07,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.1446845614586739e-07,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.1502258636794581e-07,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              8.602490966628304e-07,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              8.602467917269328e-07,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.266094957441721e-07
+            ]
+          ]
+        }
+      },
+      {
+        "key": [
+          3,
+          3
+        ],
+        "matrix": {
+          "real": [
+            [
+              1.9959941398310423e-06,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.7285041967311061e-06,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.7285052923616653e-06,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              2.6088468333920317e-07,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2.9061292426851347e-07
+            ]
+          ]
+        }
+      },
+      {
+        "key": [
+          3,
+          2,
+          1
+        ],
+        "matrix": {
+          "real": [
+            [
+              1.3196957553380765e-06,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.3196979393918382e-06,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.3133110064276207e-06,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.1175114110665815e-07,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.1174427773622102e-07,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.1205926532484179e-07,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.079644554123459e-06,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0772076089517564e-06,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              8.79394259504762e-08,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              8.90820914408884e-08,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.686757099549145e-07,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.6875077336326e-07,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              9.686495628951996e-07,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              8.043145816419842e-08,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              8.006300448295307e-08,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              8.043146826873074e-08
+            ]
+          ]
+        }
+      },
+      {
+        "key": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "matrix": {
+          "real": [
+            [
+              1.5442107742652277e-06,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.433599690115199e-06,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.4335996310312188e-06,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              6.231228828095305e-06,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              6.231228911956162e-06,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              6.3019004216424486e-06,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.1916277907338392e-06,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.1916286569582311e-06,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.1654699650101639e-06,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              4.519177799966015e-06
+            ]
+          ]
+        }
+      },
+      {
+        "key": [
+          2,
+          2,
+          2
+        ],
+        "matrix": {
+          "real": [
+            [
+              9.820491371208729e-06,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              8.456094271725434e-06,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.6444394956148935e-06,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.6444395214608935e-06,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.902670953601266e-06
+            ]
+          ]
+        }
+      },
+      {
+        "key": [
+          2,
+          2,
+          1,
+          1
+        ],
+        "matrix": {
+          "real": [
+            [
+              2.8867508983411925e-06,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.486785005138541e-06,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.1978217714300277e-05,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.1978217667255035e-05,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.2086124750595653e-05,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2.303336097654308e-06,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2.3033360769653025e-06,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2.2310094009896184e-06,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.8215255386980777e-06
+            ]
+          ]
+        }
+      },
+      {
+        "key": [
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "matrix": {
+          "real": [
+            [
+              0.7517074568059576,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.5224423925393739,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.5224423925393448,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              2.997577291451561,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.2030146432723039
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "rank_one_diagnostics": {},
+  "external_driver": {
+    "driver": "reports/retry_clarabel.py",
+    "driver_sha256": "4584424b7ed0edccdb7892b8ec504bbb25fd38402df31cb0af02579acc2e4655",
+    "profile": "low_regularization",
+    "argv": [
+      "--case",
+      "d5_k4_ell2",
+      "--method",
+      "coherent",
+      "--profile",
+      "low_regularization",
+      "--output",
+      "schur_simulations/results/solver_refinement/d5_k4_ell2_coherent_low_regularization_CLARABEL.json"
+    ],
+    "base_options": {
+      "tol_gap_abs": 1e-10,
+      "tol_gap_rel": 1e-10,
+      "tol_feas": 1e-10,
+      "max_iter": 500
+    },
+    "extra_options": {
+      "max_threads": 1,
+      "iterative_refinement_enable": true,
+      "iterative_refinement_reltol": 1e-14,
+      "iterative_refinement_abstol": 1e-14,
+      "iterative_refinement_max_iter": 50,
+      "static_regularization_constant": 1e-10,
+      "dynamic_regularization_eps": 1e-15,
+      "dynamic_regularization_delta": 1e-09
+    },
+    "mechanism": "Temporarily wrap solver_common.solver_options in this process; production run_model receives and archives the merged dictionary.",
+    "unchanged_components": "Production model builders, objective, constraints, source files, diagnostics, status acceptance, and rank-one candidate processing.",
+    "tolerance_policy": "tol_gap_abs/tol_gap_rel/tol_feas <=1e-10; acceptance <=2e-8; no status or diagnostic override."
+  },
+  "external_solver_stats": {
+    "num_iters": 15,
+    "solve_time": 0.759520166,
+    "setup_time": null
+  },
+  "batch_case_id": "d5_k4_ell2",
+  "batch_method": "coherent",
+  "batch_policy": {
+    "allow_large": false,
+    "estimate_only": false,
+    "external_strict_solver_retry": true
+  }
+}

@@ -1,0 +1,474 @@
+{
+  "schema_version": "split-schur-sdp-v1",
+  "parameters": {
+    "d": 2,
+    "k": 1,
+    "ell": 1,
+    "mode": "all",
+    "formulation": "coherent_primal"
+  },
+  "conventions": {
+    "ordering": "IP:OF",
+    "global_order": "IPOF",
+    "basis": "real_split_Sk_x_Sell",
+    "index_origin": 0,
+    "choi_normalization": "unnormalized",
+    "label_order": [
+      "alpha",
+      "u",
+      "beta",
+      "a",
+      "r"
+    ],
+    "label_enumeration": [
+      "alpha",
+      "beta",
+      "r",
+      "a",
+      "u"
+    ],
+    "basis_gauge": "An arbitrary fixed real orthonormal subgroup-adapted basis, paired on IP and OF; no computational-basis intertwiners are supplied."
+  },
+  "status": "optimal",
+  "solver": "CLARABEL",
+  "solver_options": {
+    "tol_gap_abs": 1e-09,
+    "tol_gap_rel": 1e-09,
+    "tol_feas": 1e-09,
+    "max_iter": 500
+  },
+  "objective_value": 0.9999999999439545,
+  "elapsed_seconds": 0.008689334033988416,
+  "diagnostics": {
+    "validation_passed": true,
+    "acceptance_tolerance": 2e-06,
+    "max_constraint_violation": 1.3615105023479984e-11,
+    "constraint_violations": {
+      "psd_G": 1.3615105023479984e-11,
+      "psd_A": 7.661435502114956e-12,
+      "trace_F_slack": 0.0,
+      "trace_I_slack": 0.0
+    },
+    "physical_expression_checks": {
+      "trace_F_slack": {
+        "min_slack_eigenvalue": 1.276122203310502e-11
+      },
+      "trace_I_slack": {
+        "min_slack_eigenvalue": 4.292122213200855e-13
+      }
+    },
+    "min_eigenvalue": -1.3615105023479984e-11,
+    "objective_recomputed": 0.9999999999439545,
+    "objective_discrepancy": 0.0,
+    "qualification": "Numerical feasibility checks; no interval-arithmetic certificate.",
+    "analytical_checks": {
+      "within_unit_interval": true,
+      "below_analytical_upper": true,
+      "matches_known_exact_optimum": true,
+      "above_constructive_lower_bound": true
+    }
+  },
+  "analytical_comparisons": {
+    "scalar_path_upper_bound": {
+      "exact": "1",
+      "value": 1.0
+    },
+    "scalar_path_maximizers": [
+      [
+        1,
+        1
+      ]
+    ],
+    "antisymmetric_branch_lower_bound": {
+      "exact": "1",
+      "value": 1.0
+    },
+    "antisymmetric_completed_lower_bound": {
+      "exact": "1",
+      "value": 1.0
+    },
+    "sector_complement": {
+      "s": 1,
+      "q": 1,
+      "formal_q": 1,
+      "unused_queries": 0,
+      "core_exists": true,
+      "allowed_shapes": [
+        [
+          1
+        ]
+      ],
+      "allowed_dimension": 2,
+      "p": {
+        "exact": "1",
+        "value": 1.0
+      },
+      "branch_fidelity": {
+        "exact": "1",
+        "value": 1.0
+      },
+      "completed_mixed_fidelity": {
+        "exact": "1",
+        "value": 1.0
+      }
+    },
+    "known_exact_optimum": {
+      "exact": "1",
+      "value": 1.0
+    }
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "cvxpy": "1.9.3",
+      "clarabel": "0.11.1",
+      "scs": "3.2.11"
+    },
+    "installed_solvers": [
+      "CLARABEL",
+      "SCS",
+      "SCIPY",
+      "HIGHS",
+      "OSQP"
+    ]
+  },
+  "source_sha256": {
+    "coherent_lambda_sdp.py": "3a26878014044bf1f4d012c8f128c6258027ae30ca2a3463633686aeeb0d951a",
+    "coherent_lambda_sdp_interactive.py": "05160acb47341ff7e2535745652de04e2a3b68d6120d41c846fa51ad644b0f1a",
+    "coherent_models.py": "3a4e8e5b402aab2be9aa2b495cc419f2d5db69994b2058ae65d59e70812ddca2",
+    "export_coherent_decomposition.py": "67b4e9e864006234c02f702fb0673fce72c0cf65b8f41ba1705abc41a30dbc69",
+    "full_covariant_schur_sdp.py": "f181a0e0adeb06a6cf189da5de96a8561558af06a6e30374db223c094e217435",
+    "full_models.py": "000d501ba7059448c96ad2f2a39ee2be7bf1ea8f33f552e02b94cf733b0ea04f",
+    "run_simulations.py": "73beb1c95fdeec1540bc47cc0ca0b0d4cf5c5c560a5b3d16a02850ffef8a9627",
+    "schur_data.py": "813e219117e19233bc67c4e7400acbdbae9f9af709a2e5f78a0bbf352dc5b481",
+    "solver_common.py": "ba09e9d3e9f1e2c79fad4031a9c150ad78e6684635a9c076a0dd94e53281b574"
+  },
+  "model_metadata": {
+    "formulation": "coherent_primal",
+    "resource_estimate": {
+      "formulation": "coherent_primal",
+      "scalar_variables": 4,
+      "psd_blocks": 7,
+      "max_psd_dimension": 1,
+      "psd_entries": 7,
+      "equality_entries": 0,
+      "dense_psd_storage_bytes": 56
+    },
+    "active_shapes": [
+      [
+        2
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "independent_of_coherent_exactness": false
+  },
+  "split_manifest": {
+    "schema": "split-schur-ip-of-v1",
+    "parameters": {
+      "d": 2,
+      "k": 1,
+      "ell": 1,
+      "N": 2
+    },
+    "tensor_order": "IP:OF",
+    "basis": "paired real S_k x S_ell split matrix units",
+    "index_base": 0,
+    "label_order": [
+      "alpha",
+      "beta",
+      "r",
+      "a",
+      "u"
+    ],
+    "partition_order": "descending lexicographic",
+    "lr_copy_basis": "arbitrary fixed real orthonormal; paired on both sides",
+    "query_sectors": [
+      {
+        "shape": [
+          1
+        ],
+        "m": 2,
+        "f": 1
+      }
+    ],
+    "target_sectors": [
+      {
+        "shape": [
+          1
+        ],
+        "m": 2,
+        "f": 1
+      }
+    ],
+    "sectors": [
+      {
+        "shape": [
+          2
+        ],
+        "m": 3,
+        "f": 1,
+        "labels": [
+          {
+            "alpha": [
+              1
+            ],
+            "u": 0,
+            "beta": [
+              1
+            ],
+            "a": 0,
+            "r": 0
+          }
+        ],
+        "trace_F_groups": [
+          {
+            "alpha": [
+              1
+            ],
+            "beta": [
+              1
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "shape": [
+          1,
+          1
+        ],
+        "m": 1,
+        "f": 1,
+        "labels": [
+          {
+            "alpha": [
+              1
+            ],
+            "u": 0,
+            "beta": [
+              1
+            ],
+            "a": 0,
+            "r": 0
+          }
+        ],
+        "trace_F_groups": [
+          {
+            "alpha": [
+              1
+            ],
+            "beta": [
+              1
+            ],
+            "a": 0,
+            "r": 0,
+            "indices": [
+              0
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "shape": [
+        2
+      ],
+      "specht_dim": 1,
+      "unitary_dim": 3,
+      "labels": [
+        {
+          "alpha": [
+            1
+          ],
+          "u": 0,
+          "beta": [
+            1
+          ],
+          "a": 0,
+          "r": 0
+        }
+      ],
+      "G": {
+        "real": [
+          [
+            -1.3615105023479984e-11
+          ]
+        ]
+      },
+      "A": {
+        "real": [
+          [
+            -7.661435502114956e-12
+          ]
+        ]
+      },
+      "objective_contribution": -1.0211328767609988e-11
+    },
+    {
+      "shape": [
+        1,
+        1
+      ],
+      "specht_dim": 1,
+      "unitary_dim": 1,
+      "labels": [
+        {
+          "alpha": [
+            1
+          ],
+          "u": 0,
+          "beta": [
+            1
+          ],
+          "a": 0,
+          "r": 0
+        }
+      ],
+      "G": {
+        "real": [
+          [
+            3.999999999816663
+          ]
+        ]
+      },
+      "A": {
+        "real": [
+          [
+            2.000000000022126
+          ]
+        ]
+      },
+      "objective_contribution": 0.9999999999541658
+    }
+  ],
+  "variables": {
+    "G": [
+      {
+        "key": [
+          2
+        ],
+        "matrix": {
+          "real": [
+            [
+              -1.3615105023479984e-11
+            ]
+          ]
+        }
+      },
+      {
+        "key": [
+          1,
+          1
+        ],
+        "matrix": {
+          "real": [
+            [
+              3.999999999816663
+            ]
+          ]
+        }
+      }
+    ],
+    "A": [
+      {
+        "key": [
+          2
+        ],
+        "matrix": {
+          "real": [
+            [
+              -7.661435502114956e-12
+            ]
+          ]
+        }
+      },
+      {
+        "key": [
+          1,
+          1
+        ],
+        "matrix": {
+          "real": [
+            [
+              2.000000000022126
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "rank_one_diagnostics": {
+    "formula": "g=G1/sqrt(1^T G1); zero vector if mass <= 1e-14",
+    "qualification": "Candidate from floating-point optimizer; separately checked, not exact algebraic coefficients.",
+    "blocks": [
+      {
+        "shape": [
+          2
+        ],
+        "g": {
+          "real": [
+            0.0
+          ]
+        },
+        "mass_before": -1.3615105023479984e-11,
+        "mass_after": 0.0,
+        "min_eigenvalue_G_minus_ggT": -1.3615105023479984e-11
+      },
+      {
+        "shape": [
+          1,
+          1
+        ],
+        "g": {
+          "real": [
+            1.9999999999541658
+          ]
+        },
+        "mass_before": 3.999999999816663,
+        "mass_after": 3.999999999816663,
+        "min_eigenvalue_G_minus_ggT": 0.0
+      }
+    ],
+    "projected_diagnostics": {
+      "validation_passed": true,
+      "acceptance_tolerance": 2e-06,
+      "max_constraint_violation": 7.661435502114956e-12,
+      "constraint_violations": {
+        "psd_G": 0.0,
+        "psd_A": 7.661435502114956e-12,
+        "trace_F_slack": 7.661435502114956e-12,
+        "trace_I_slack": 0.0
+      },
+      "physical_expression_checks": {
+        "trace_F_slack": {
+          "min_slack_eigenvalue": -7.661435502114956e-12
+        },
+        "trace_I_slack": {
+          "min_slack_eigenvalue": 4.292122213200855e-13
+        }
+      },
+      "min_eigenvalue": -7.661435502114956e-12,
+      "objective_recomputed": 0.9999999999541658,
+      "objective_discrepancy": 1.0211276268989877e-11,
+      "qualification": "Numerical feasibility checks; no interval-arithmetic certificate."
+    }
+  },
+  "batch_case_id": "d2_k1_ell1",
+  "batch_method": "coherent",
+  "batch_policy": {
+    "allow_large": false,
+    "estimate_only": false
+  }
+}
