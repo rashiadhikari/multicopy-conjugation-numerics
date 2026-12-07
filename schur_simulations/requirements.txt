@@ -1,0 +1,9 @@
+# Tested on Python 3.12. These exact versions reproduce the validation runs.
+numpy==2.3.5
+scipy==1.17.0
+cvxpy==1.9.3
+clarabel==0.11.1
+# 3.3.1 crashed in its native backend selection in the review environment.
+# 3.2.11 was tested successfully with the multi-target benchmark.
+scs==3.2.11
+pytest==9.1.1

@@ -1,0 +1,475 @@
+{
+  "schema": "split-schur-simulation-cases-v1",
+  "source_note": {
+    "filename": "Note_1708_second_revision.md",
+    "sha256": "c1001b641d13937c57bda96cfa2b1db1f2245571a875c19a7595ba51ce59196f",
+    "historical_table": "Appendix A.1, Table 3, printed page 50",
+    "historical_coefficients": "Appendix A.2, equations (326)-(336), printed pages 51-52",
+    "interpretation": "Historical SDP decimals are unvalidated outputs from the preceding formulation. Strings preserve displayed precision; null denotes an absent/N/A table cell. Analytical reference columns must be independently recomputed from their unchanged mathematical definitions. Do not use historical agreement as a correctness gate."
+  },
+  "validation": [
+    {
+      "id": "d2_k1_ell1",
+      "d": 2,
+      "k": 1,
+      "ell": 1
+    },
+    {
+      "id": "d2_k1_ell2",
+      "d": 2,
+      "k": 1,
+      "ell": 2
+    },
+    {
+      "id": "d2_k2_ell1",
+      "d": 2,
+      "k": 2,
+      "ell": 1
+    },
+    {
+      "id": "d3_k1_ell1",
+      "d": 3,
+      "k": 1,
+      "ell": 1
+    },
+    {
+      "id": "d4_k2_ell1",
+      "d": 4,
+      "k": 2,
+      "ell": 1
+    },
+    {
+      "id": "d3_k2_ell2",
+      "d": 3,
+      "k": 2,
+      "ell": 2
+    }
+  ],
+  "historical": [
+    {
+      "id": "d4_k2_ell2",
+      "d": 4,
+      "k": 2,
+      "ell": 2,
+      "historical_unvalidated": {
+        "provenance": {
+          "appendix": "A.1",
+          "table": 3,
+          "row": 1
+        },
+        "table3": {
+          "lambda_wrap": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "F_wedge": "9/64",
+          "F_sector_branch": "9/64",
+          "F_prev_wrap": "0.140625",
+          "F_prev_coh": "0.1706726",
+          "F_prev_full": "0.1706725",
+          "F_prev_dual_full": "0.1706731",
+          "C_path": "3/8",
+          "agreement_marker": "star"
+        },
+        "additional_reported_values": [
+          {
+            "quantity": "F_prev_coh",
+            "value": "0.170672612...",
+            "source": "Appendix A.1, equation (313)"
+          },
+          {
+            "quantity": "F_prev_dual_full",
+            "value": "0.170673074...",
+            "source": "Appendix A.1, equation (317)"
+          },
+          {
+            "quantity": "F_prev_coh",
+            "value": "0.1706729...",
+            "source": "Appendix A.2, equation (326)"
+          },
+          {
+            "quantity": "F_prev_sector_(1,1,1,1)",
+            "value": "0.13600996",
+            "source": "Appendix A.2, equation (328)"
+          },
+          {
+            "quantity": "F_prev_sector_(2,1,1)",
+            "value": "0.034662876",
+            "source": "Appendix A.2, equation (328)"
+          }
+        ],
+        "coefficient_provenance": [
+          "Appendix A.2, equation (327): original ordinary-path coordinates"
+        ]
+      }
+    },
+    {
+      "id": "d4_k3_ell2",
+      "d": 4,
+      "k": 3,
+      "ell": 2,
+      "historical_unvalidated": {
+        "provenance": {
+          "appendix": "A.1",
+          "table": 3,
+          "row": 2
+        },
+        "table3": {
+          "lambda_wrap": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "F_wedge": null,
+          "F_sector_branch": "9/64",
+          "F_prev_wrap": "0.437500",
+          "F_prev_coh": "0.437500",
+          "F_prev_full": "0.437500",
+          "F_prev_dual_full": "0.4375000",
+          "C_path": "7/16",
+          "agreement_marker": "star"
+        },
+        "additional_reported_values": [
+          {
+            "quantity": "F_prev_coh",
+            "value": "0.437499964...",
+            "source": "Appendix A.1, equation (312)"
+          },
+          {
+            "quantity": "claimed_common_value_to_numerical_precision",
+            "value": "7/16",
+            "source": "Appendix A.1, equation (321)"
+          }
+        ],
+        "coefficient_provenance": []
+      }
+    },
+    {
+      "id": "d4_k4_ell2",
+      "d": 4,
+      "k": 4,
+      "ell": 2,
+      "historical_unvalidated": {
+        "provenance": {
+          "appendix": "A.1",
+          "table": 3,
+          "row": 3
+        },
+        "table3": {
+          "lambda_wrap": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "F_wedge": null,
+          "F_sector_branch": "9/64",
+          "F_prev_wrap": "0.531250",
+          "F_prev_coh": "0.531250",
+          "F_prev_full": null,
+          "F_prev_dual_full": null,
+          "C_path": "17/32",
+          "agreement_marker": null
+        },
+        "additional_reported_values": [],
+        "coefficient_provenance": []
+      }
+    },
+    {
+      "id": "d4_k5_ell2",
+      "d": 4,
+      "k": 5,
+      "ell": 2,
+      "historical_unvalidated": {
+        "provenance": {
+          "appendix": "A.1",
+          "table": 3,
+          "row": 4
+        },
+        "table3": {
+          "lambda_wrap": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "F_wedge": null,
+          "F_sector_branch": "9/64",
+          "F_prev_wrap": "0.687500",
+          "F_prev_coh": "0.687500",
+          "F_prev_full": null,
+          "F_prev_dual_full": null,
+          "C_path": "11/16",
+          "agreement_marker": null
+        },
+        "additional_reported_values": [],
+        "coefficient_provenance": []
+      }
+    },
+    {
+      "id": "d4_k1_ell3",
+      "d": 4,
+      "k": 1,
+      "ell": 3,
+      "historical_unvalidated": {
+        "provenance": {
+          "appendix": "A.1",
+          "table": 3,
+          "row": 5
+        },
+        "table3": {
+          "lambda_wrap": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "F_wedge": "1/256",
+          "F_sector_branch": "1/256",
+          "F_prev_wrap": "0.003906",
+          "F_prev_coh": "0.010117",
+          "F_prev_full": "0.0101166",
+          "F_prev_dual_full": "0.0101166",
+          "C_path": "1/16",
+          "agreement_marker": "star"
+        },
+        "additional_reported_values": [
+          {
+            "quantity": "F_prev_dual_full",
+            "value": "0.010116647...",
+            "source": "Appendix A.1, equation (316)"
+          }
+        ],
+        "coefficient_provenance": []
+      }
+    },
+    {
+      "id": "d4_k2_ell3",
+      "d": 4,
+      "k": 2,
+      "ell": 3,
+      "historical_unvalidated": {
+        "provenance": {
+          "appendix": "A.1",
+          "table": 3,
+          "row": 6
+        },
+        "table3": {
+          "lambda_wrap": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "F_wedge": null,
+          "F_sector_branch": "1/256",
+          "F_prev_wrap": "0.062597",
+          "F_prev_coh": "0.0642634",
+          "F_prev_full": "0.0642633",
+          "F_prev_dual_full": "0.0642634",
+          "C_path": "7/64",
+          "agreement_marker": "star"
+        },
+        "additional_reported_values": [
+          {
+            "quantity": "F_prev_dual_full",
+            "value": "0.064263392...",
+            "source": "Appendix A.1, equation (318)"
+          },
+          {
+            "quantity": "F_prev_coh",
+            "value": "0.0642634...",
+            "source": "Appendix A.2, equation (329)"
+          },
+          {
+            "quantity": "F_prev_sector_(2,1,1,1)",
+            "value": "0.062216066",
+            "source": "Appendix A.2, equation (333)"
+          },
+          {
+            "quantity": "F_prev_sector_(3,1,1)",
+            "value": "0.002047321",
+            "source": "Appendix A.2, equation (333)"
+          }
+        ],
+        "coefficient_provenance": [
+          "Appendix A.2, equations (330)-(332): original ordinary-path coordinates"
+        ]
+      }
+    },
+    {
+      "id": "d4_k3_ell3",
+      "d": 4,
+      "k": 3,
+      "ell": 3,
+      "historical_unvalidated": {
+        "provenance": {
+          "appendix": "A.1",
+          "table": 3,
+          "row": 7
+        },
+        "table3": {
+          "lambda_wrap": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "F_wedge": null,
+          "F_sector_branch": "1/256",
+          "F_prev_wrap": "0.127231",
+          "F_prev_coh": "0.151645",
+          "F_prev_full": null,
+          "F_prev_dual_full": "0.1516448",
+          "C_path": "3/16",
+          "agreement_marker": "double_dagger"
+        },
+        "additional_reported_values": [
+          {
+            "quantity": "F_prev_wrap",
+            "value": "0.127231",
+            "source": "Appendix A.1, equation (315)"
+          },
+          {
+            "quantity": "F_prev_coh",
+            "value": "0.151645",
+            "source": "Appendix A.1, equation (315)"
+          },
+          {
+            "quantity": "F_prev_dual_full",
+            "value": "0.151644838...",
+            "source": "Appendix A.1, equation (320), SCS"
+          }
+        ],
+        "coefficient_provenance": [],
+        "historical_solver_note": "Table 3 reports SCS tolerance, agreement about 2e-7 and minimum slack eigenvalues of order -1e-7. These refer to the preceding formulation."
+      }
+    },
+    {
+      "id": "d4_k5_ell3",
+      "d": 4,
+      "k": 5,
+      "ell": 3,
+      "historical_unvalidated": {
+        "provenance": {
+          "appendix": "A.1",
+          "table": 3,
+          "row": 8
+        },
+        "table3": {
+          "lambda_wrap": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "F_wedge": null,
+          "F_sector_branch": "121/256",
+          "F_prev_wrap": "0.472656",
+          "F_prev_coh": null,
+          "F_prev_full": null,
+          "F_prev_dual_full": null,
+          "C_path": "11/16",
+          "agreement_marker": null
+        },
+        "additional_reported_values": [],
+        "coefficient_provenance": []
+      }
+    },
+    {
+      "id": "d5_k3_ell2",
+      "d": 5,
+      "k": 3,
+      "ell": 2,
+      "historical_unvalidated": {
+        "provenance": {
+          "appendix": "A.1",
+          "table": 3,
+          "row": 9
+        },
+        "table3": {
+          "lambda_wrap": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "F_wedge": "4/25",
+          "F_sector_branch": "4/25",
+          "F_prev_wrap": "0.160000",
+          "F_prev_coh": "0.2036360",
+          "F_prev_full": "0.2036363",
+          "F_prev_dual_full": "0.2036364",
+          "C_path": "2/5",
+          "agreement_marker": "star"
+        },
+        "additional_reported_values": [
+          {
+            "quantity": "F_prev_coh",
+            "value": "0.203636021...",
+            "source": "Appendix A.1, equation (314)"
+          },
+          {
+            "quantity": "F_prev_dual_full",
+            "value": "0.203636363...",
+            "source": "Appendix A.1, equation (319)"
+          },
+          {
+            "quantity": "F_prev_coh",
+            "value": "0.2036360...",
+            "source": "Appendix A.2, equation (334)"
+          },
+          {
+            "quantity": "F_prev_sector_(1,1,1,1,1)",
+            "value": "0.15602304",
+            "source": "Appendix A.2, equation (336)"
+          },
+          {
+            "quantity": "F_prev_sector_(2,1,1,1)",
+            "value": "0.047612902",
+            "source": "Appendix A.2, equation (336)"
+          }
+        ],
+        "coefficient_provenance": [
+          "Appendix A.2, equation (335): original ordinary-path coordinates"
+        ]
+      }
+    },
+    {
+      "id": "d5_k4_ell2",
+      "d": 5,
+      "k": 4,
+      "ell": 2,
+      "historical_unvalidated": {
+        "provenance": {
+          "appendix": "A.1",
+          "table": 3,
+          "row": 10
+        },
+        "table3": {
+          "lambda_wrap": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "F_wedge": null,
+          "F_sector_branch": "4/25",
+          "F_prev_wrap": "0.440000",
+          "F_prev_coh": "0.440000",
+          "F_prev_full": null,
+          "F_prev_dual_full": null,
+          "C_path": "11/25",
+          "agreement_marker": null
+        },
+        "additional_reported_values": [],
+        "coefficient_provenance": []
+      }
+    }
+  ]
+}
