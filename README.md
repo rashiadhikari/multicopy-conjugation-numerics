@@ -4,10 +4,13 @@ This repository contains the numerical reproducibility materials for
 *Optimal quantum circuits for multi-copy unitary complex conjugation*, by
 Rashi Adhikari, Marco Túlio Quintino, and Michał Studziński.
 
-The bundle covers the paper's numerical benchmark and solver-gap tables.
-It includes the coherent and wrapped-sector SDPs, the full covariant primal
-and physical dual, selected solver records, and verification scripts. No
-manuscript source or LaTeX installation is needed.
+This bundle contains the code, archived solver outputs, and verification
+scripts behind the numerical checks summarised in the manuscript's
+“Numerical implementation and benchmark certificates” appendix. The
+manuscript reports exact wrapped-sector scores and unrestricted optima for
+the ten benchmarks. The individual solver values and gap diagnostics are
+archived here as numerical cross-checks, not as exact optimality certificates.
+No manuscript source or LaTeX installation is needed to run the audit.
 
 ## Verify a fresh download
 
@@ -22,11 +25,17 @@ python3.12 table1_verification/audit_table1_provenance.py
 python3.12 table1_verification/rerun_selected.py --list
 ```
 
-The audit should report 31 numerical entries and nine unreported cells across
-ten parameter tuples. The bundled `reports/manuscript_table.csv` transcribes
-the paper's numerical benchmark table. To check a manuscript revision instead,
-pass `--manuscript /path/to/manuscript.tex` to the audit command. The LaTeX file
-must contain the table labelled `tab:all_numerical_formulations`.
+Run the audit as shown above, without `--manuscript`. It checks the archived
+solver values against the bundled [`reports/manuscript_table.csv`](reports/manuscript_table.csv)
+and should report 31 accepted results and nine unreported solver entries
+across ten benchmark cases. An unreported entry means no solver run was
+accepted for that formulation; it does not mean the problem was infeasible.
+
+The CSV preserves the per-solver comparison from the earlier draft. It is
+not a transcription of the current exact benchmark table. The optional
+`--manuscript` mode only works with earlier drafts containing the table
+labelled `tab:all_numerical_formulations`; it does not apply to the current
+manuscript.
 
 ## Install the numerical dependencies and run the checks
 
